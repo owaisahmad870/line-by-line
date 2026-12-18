@@ -1,0 +1,188 @@
+{
+ "RapidOCR + notebook model | validation": {
+  "A every number": {
+   "bills posted with a wrong amount": 99.0,
+   "wrong item lines posted": 392.0,
+   "wrong money share": 3.0187,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "B rules": {
+   "bills posted with a wrong amount": 41.0,
+   "wrong item lines posted": 72.0,
+   "wrong money share": 0.38,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "C model": {
+   "bills posted with a wrong amount": 21.0,
+   "wrong item lines posted": 33.0,
+   "wrong money share": 0.1077,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "D model + sum check": {
+   "bills posted with a wrong amount": 1.0,
+   "wrong item lines posted": 1.0,
+   "wrong money share": 0.0019,
+   "bills held": 26.0,
+   "line edits on held bills": 32.0
+  },
+  "D minus C, bills posted wrong [95% CI]": [
+   -20.0,
+   [
+    -28.0,
+    -13.0
+   ]
+  ],
+  "D minus B, bills posted wrong [95% CI]": [
+   -40.0,
+   [
+    -49.0,
+    -30.0
+   ]
+  ],
+  "n bills": 100,
+  "bills with no gold items": 1
+ },
+ "RapidOCR + notebook model | test": {
+  "A every number": {
+   "bills posted with a wrong amount": 100.0,
+   "wrong item lines posted": 418.0,
+   "wrong money share": 3.079,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "B rules": {
+   "bills posted with a wrong amount": 51.0,
+   "wrong item lines posted": 123.0,
+   "wrong money share": 1.2649,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "C model": {
+   "bills posted with a wrong amount": 25.0,
+   "wrong item lines posted": 45.0,
+   "wrong money share": 0.3641,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "D model + sum check": {
+   "bills posted with a wrong amount": 2.0,
+   "wrong item lines posted": 2.0,
+   "wrong money share": 0.0084,
+   "bills held": 33.0,
+   "line edits on held bills": 43.0
+  },
+  "D minus C, bills posted wrong [95% CI]": [
+   -23.0,
+   [
+    -31.0,
+    -15.0
+   ]
+  ],
+  "D minus B, bills posted wrong [95% CI]": [
+   -49.0,
+   [
+    -59.0,
+    -39.0
+   ]
+  ],
+  "n bills": 100,
+  "bills with no gold items": 2,
+  "pass mark (D <= 10 per 100 AND D minus B upper bound < 0)": true
+ },
+ "browser PP-OCR + served model | validation": {
+  "A every number": {
+   "bills posted with a wrong amount": 100.0,
+   "wrong item lines posted": 396.0,
+   "wrong money share": 3.1351,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "B rules": {
+   "bills posted with a wrong amount": 34.0,
+   "wrong item lines posted": 59.0,
+   "wrong money share": 0.3516,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "C model": {
+   "bills posted with a wrong amount": 15.0,
+   "wrong item lines posted": 20.0,
+   "wrong money share": 0.0561,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "D model + sum check": {
+   "bills posted with a wrong amount": 4.0,
+   "wrong item lines posted": 4.0,
+   "wrong money share": 0.0028,
+   "bills held": 14.0,
+   "line edits on held bills": 16.0
+  },
+  "D minus C, bills posted wrong [95% CI]": [
+   -11.0,
+   [
+    -17.0,
+    -5.0
+   ]
+  ],
+  "D minus B, bills posted wrong [95% CI]": [
+   -30.0,
+   [
+    -39.0,
+    -21.0
+   ]
+  ],
+  "n bills": 100,
+  "bills with no gold items": 1
+ },
+ "browser PP-OCR + served model | test": {
+  "A every number": {
+   "bills posted with a wrong amount": 98.0,
+   "wrong item lines posted": 401.0,
+   "wrong money share": 2.6871,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "B rules": {
+   "bills posted with a wrong amount": 45.0,
+   "wrong item lines posted": 101.0,
+   "wrong money share": 0.8773,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "C model": {
+   "bills posted with a wrong amount": 22.0,
+   "wrong item lines posted": 30.0,
+   "wrong money share": 0.3786,
+   "bills held": 0.0,
+   "line edits on held bills": 0.0
+  },
+  "D model + sum check": {
+   "bills posted with a wrong amount": 5.0,
+   "wrong item lines posted": 7.0,
+   "wrong money share": 0.0229,
+   "bills held": 24.0,
+   "line edits on held bills": 23.0
+  },
+  "D minus C, bills posted wrong [95% CI]": [
+   -17.0,
+   [
+    -24.0,
+    -10.0
+   ]
+  ],
+  "D minus B, bills posted wrong [95% CI]": [
+   -40.0,
+   [
+    -49.0,
+    -31.0
+   ]
+  ],
+  "n bills": 100,
+  "bills with no gold items": 2,
+  "pass mark (D <= 10 per 100 AND D minus B upper bound < 0)": true
+ }
+}

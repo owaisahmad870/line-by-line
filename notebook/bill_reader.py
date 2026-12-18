@@ -221,6 +221,47 @@ SUM = {'test photos': len(A), 'adds up': int(A[:, 5].sum()), 'of those, every pr
 SUM
 
 # %% [markdown]
+# ## Money errors that reach donors
+# Donors pay single lines, so the question that matters is: per 100 bills, how many wrong amounts get posted? Four policies on the same test photos:
+# - **A. Every number** is an item. **B. Rules.** **C. Model**, posted as read.
+# - **D. Model + sum check**: a bill whose lines add up is posted as read; one that does not is held for the rescuer to fix line by line (0 posted errors, but rescuer work).
+#
+# A bill is wrong if any item line is missing or extra. Wrong money = missing plus extra amounts, as a share of the bills' true item totals. Pass mark, pre-registered in `notebook/money/PREREG.md`: D posts a wrong amount on at most 10 of 100 test bills, and fewer than rules with the paired 95% interval of D minus B below 0.
+
+# %%
+def pol_err(b, g):
+    gone, added = Counter(g[0]) - Counter(b['items']), Counter(b['items']) - Counter(g[0])
+    return sum(gone.values()) + sum(added.values()), sum(k * c for k, c in (gone + added).items())
+pol_bills = {k: [fn(n, f) for n, f in FO['test']] for k, fn in (('A every number', by_all), ('B rules', by_rules), ('C model', lambda n, f: by_model(m_photo, n, f)))}
+pol_bills['D model + sum check'] = pol_bills['C model']
+pol_true, pol_rows, pol_wrong = sum(sum(g[0]) for g in G['test']), {}, {}
+for k, bills in pol_bills.items():
+    e = np.array([pol_err(b, g) for b, g in zip(bills, G['test'])], float); held = np.array([k[0] == 'D' and not sums_up(b) for b in bills]); post = ~held
+    pol_wrong[k] = ((e[:, 0] > 0) & post).astype(float); per = 100 / len(e)
+    pol_rows[k] = {'bills posted with a wrong amount': per * pol_wrong[k].sum(), 'wrong lines posted': per * e[post, 0].sum(), 'wrong money share': round(e[post, 1].sum() / pol_true, 4),
+                   'bills held': per * held.sum(), 'line edits on held bills': per * e[held, 0].sum()}
+def pol_ci(x, y):
+    I = np.random.default_rng(0).integers(0, len(x), (2000, len(x))); d = 100 * (x[I].mean(1) - y[I].mean(1))  # own rng: BOOT stays untouched for later cells
+    return round(100 * float(x.mean() - y.mean()), 1), [round(float(np.percentile(d, 2.5)), 1), round(float(np.percentile(d, 97.5)), 1)]
+MONEY_ERR = {'per 100 test photos': pol_rows, 'D minus C [95% CI]': pol_ci(pol_wrong['D model + sum check'], pol_wrong['C model']),
+             'D minus B [95% CI]': pol_ci(pol_wrong['D model + sum check'], pol_wrong['B rules'])}
+MONEY_ERR['pass mark met'] = bool(pol_rows['D model + sum check']['bills posted with a wrong amount'] <= 10 and MONEY_ERR['D minus B [95% CI]'][1][1] < 0)
+print(json.dumps({k: v for k, v in MONEY_ERR.items() if k != 'per 100 test photos'}))
+pd.DataFrame(pol_rows).T
+
+# %% [markdown]
+# The same measures on the app's own path (browser PP-OCR words, served model), computed by `notebook/money/money_errors.py`, test split, per 100 bills:
+#
+# | Policy | Bills posted with a wrong amount | Wrong lines posted | Wrong money share | Bills held | Line edits on held bills |
+# |---|---|---|---|---|---|
+# | A. Every number | 98 | 401 | 268.7% | 0 | 0 |
+# | B. Rules | 45 | 101 | 87.7% | 0 | 0 |
+# | C. Model | 22 | 30 | 37.9% | 0 | 0 |
+# | D. Model + sum check | 5 | 7 | 2.3% | 24 | 23 |
+#
+# D minus C: -17 [-24, -10]; D minus B: -40 [-49, -31]. Pass mark met on both readers. The gate's cost is about one bill in four held for the rescuer, at roughly one line edit per held bill. Wrong money shares above 100% come from extra lines (totals, cash, change) read as items.
+
+# %% [markdown]
 # ## Error analysis (test photos)
 # Every gold item price the model missed is either a **reading miss** (no word on the photo was read as that number) or a **tagging miss** (the number was read but tagged as something else). Extra prices are the model calling a number an item when it is not.
 

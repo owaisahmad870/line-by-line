@@ -424,3 +424,21 @@ test('the demo space has its own seeded database, public demo keys, a rate-limit
   assert.equal((await go('/demo/api/appeal/demo-kopi')).news.length, 1);
   assert.deepEqual((await go('/api/appeals')).appeals, []);
 });
+
+test('money log: the bill, gifts and the clinic answer are chained; any browser can check it; one changed amount breaks it', async () => {
+  const { firstBroken } = await import('../ledger.js');
+  const e = env(), { id: appeal, key } = await call(e, 'appeal', { ...WHO, name: 'Bobo', kind: 'cat', lines: [{ name: 'X-ray', sen: 18000 }, { name: 'Drip', sen: 12000 }] });
+  assert.equal((await call(e, 'gift', { appeal, id: 'gift-0001', line: 'l1', sen: 5000 })).ok, true);
+  assert.equal((await call(e, 'checkout', { appeal, items: [{ id: 'gift-0002', line: 'l1', sen: 13000 }, { id: 'gift-0003', line: 'l2', sen: 2000 }] })).ok, true);
+  assert.equal((await call(e, 'gift', { appeal, id: 'gift-0004', line: 'l1', sen: 100 })).error, 'line-done'); // refused gifts are never logged
+  const { token } = await call(e, 'confirm-link', { appeal, key });
+  await call(e, 'confirm', { appeal, token, answer: 'yes', name: 'Front desk' });
+  const { entries } = await call(e, `ledger?a=${appeal}`);
+  assert.deepEqual(entries.map((x) => x.kind), ['bill', 'gift', 'gift', 'gift', 'clinic']);
+  assert.deepEqual(JSON.parse(entries[1].data), { line: 'l1', name: 'X-ray', sen: 5000 });
+  assert.equal(await firstBroken(entries), -1);
+  const forged = entries.map((x) => ({ ...x })); forged[2].data = forged[2].data.replace('13000', '1300');
+  assert.equal(await firstBroken(forged), 2);
+  const dropped = entries.filter((_, i) => i !== 1); // a removed gift breaks the chain too
+  assert.equal(await firstBroken(dropped), 1);
+});

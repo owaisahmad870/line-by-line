@@ -14,7 +14,7 @@ export const ms = {
   navAppeals: 'Rayuan',
   navRescuers: 'Penyelamat',
   aboutTitle: 'Tentang laman ini',
-  jump: { bill: 'Bil', trust: 'Siapa dan di mana', evidence: 'Bukti', health: 'Kad kesihatan', news: 'Berita', messages: 'Mesej' },
+  jump: { bill: 'Bil', trust: 'Siapa dan di mana', evidence: 'Bukti', ledger: 'Log wang', health: 'Kad kesihatan', news: 'Berita', messages: 'Mesej' },
   allAppeals: 'Semua rayuan',
   heroTitle: 'Bayar bil doktor haiwan yang diselamatkan, satu baris demi satu baris',
   heroLead: 'Penyelamat mengambil gambar bil klinik. Anda bayar satu baris, seperti balutan atau X-ray, dan lihat ia dipotong. Apabila bil selesai dibayar, rayuan ditutup dan anda ikuti proses pemulihan.',

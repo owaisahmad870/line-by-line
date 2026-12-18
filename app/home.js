@@ -45,7 +45,7 @@ function card({ id, name, kind, story, total, lines, photo, cutout, tag, fur, cu
 if (DEMO) {
   // the demo space has its own animals, so the built-in examples step aside
   const d = t.demoMode;
-  $('demo-sec').hidden = false; $('demo-h').textContent = d.guideTitle; $('demo-lead').textContent = d.tryWhy;
+  $('demo-sec').hidden = false; $('demo-h').textContent = d.guideTitle; $('demo-lead').replaceChildren(d.tryWhy, ' ', el('a', { href: 'judges.html', textContent: d.judges }));
   $('demo-steps').replaceChildren(...d.guide.map(([title, how, href]) => el('li', {}, el('a', { href, textContent: title }), el('br'), how)));
 } else fetch('/demo/api/health').then((r) => r.ok && r.json()).then((h) => { if (h?.ok) { $('demo-link').hidden = false; $('demo-link').firstChild.textContent = t.demoMode.try; } }).catch(() => {}); // link only where the demo runs
 const examples = DEMO ? [] : exampleIds.map((id) => {

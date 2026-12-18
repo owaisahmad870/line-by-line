@@ -15,6 +15,7 @@ export const SEED_FILES = {
 const m = (name) => ({ key: `seed/${name}`, type: SEED_FILES[name][1] });
 
 import { DEMO_RESCUER_KEY, DEMO_CONFIRM } from '../demodata.js';
+import { chain } from '../ledger.js';
 
 const WHO = (clinic, town) => ({ clinic: { name: clinic, town, phone: '' }, rescuer: { name: 'Demo Rescue Team', town } });
 const DAY = 864e5;
@@ -77,7 +78,7 @@ const ANIMALS = [
   },
 ];
 
-const TABLES = ['appeals', 'gifts', 'news', 'comments', 'evidence', 'health', 'media', 'reports', 'confirmations', 'bills', 'photos', 'hits', 'reviewers', 'review_log'];
+const TABLES = ['appeals', 'gifts', 'news', 'comments', 'evidence', 'health', 'media', 'reports', 'confirmations', 'bills', 'photos', 'hits', 'reviewers', 'review_log', 'ledger'];
 
 /** The demo database carries this row (set once when it is made), so a wrong binding can never wipe the real database. */
 export const DEMO_MARK = 'demo-space';
@@ -109,6 +110,12 @@ export async function seedDemo(db, media, sha) {
       .bind(a.id, `h${a.id.slice(5)}${i}`, new Date(now - ago * DAY).toISOString().slice(0, 10), kind, what, a.clinic.name, g || null, '[]', now, a.id)));
     a.evidence.forEach(([kind, file, total], i) => stmts.push(db.prepare('INSERT INTO evidence (appeal, id, kind, media, read_total, at) VALUES (?, ?, ?, ?, ?, ?)').bind(a.id, `e${a.id.slice(5)}${i}`, kind, `seed/${file}`, total, now - (a.days - i) * DAY)));
     stmts.push(db.prepare('INSERT INTO confirmations (appeal, token_hash, state, name, at) VALUES (?, ?, ?, ?, ?)').bind(a.id, await sha(DEMO_CONFIRM(a.id)), a.confirm[0], a.confirm[1] ?? null, now - DAY));
+    // the money log, written as it would have been: the bill, then gifts, evidence and the clinic's answer in time order
+    const items = [{ at: now - a.days * DAY, kind: 'bill', data: { lines: a.lines, total: lines.reduce((s, l) => s + l.sen, 0), currency: a.currency } },
+      ...a.gifts.map(([line, sen], i) => ({ at: now - (a.days - 1) * DAY + i * 3600e3, kind: 'gift', data: { line: `l${line + 1}`, name: a.lines[line][0], sen } })),
+      ...a.evidence.map(([kind, , total], i) => ({ at: now - (a.days - i) * DAY, kind: 'evidence', data: { kind, readTotal: total } })),
+      ...(a.confirm[0] === 'pending' ? [] : [{ at: now - DAY, kind: 'clinic', data: { answer: a.confirm[0], name: a.confirm[1] ?? null } }])].sort((x, y) => x.at - y.at);
+    for (const e of await chain(a.id, items)) stmts.push(db.prepare('INSERT INTO ledger (appeal, seq, at, kind, data, prev, hash) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(e.appeal, e.seq, e.at, e.kind, e.data, e.prev, e.hash));
   }
   await db.batch(stmts);
   return { animals: ANIMALS.length };

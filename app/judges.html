@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For judges: Line by Line in five minutes</title>
+<meta name="description" content="A five-minute tour of Line by Line for hackathon judges, in the demo space where every payment is pretend.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="rescuer">
+<main class="tool doc judges">
+  <h1>Line by Line in five minutes</h1>
+  <p class="lead">Donors pay a rescued animal's vet bill one line at a time. Everything here is a made-up demo copy: no real money moves, and it resets every night.</p>
+  <ol class="judge-steps">
+    <li><a href="appeal.html?a=demo-bobo"><strong>Pay one line.</strong></a> Open Bobo, tap a line such as the X-ray, pay it, and watch it get crossed out. Tick several lines to pay them in one go. The pay sheet shows what a real online-banking fee would add.</li>
+    <li><a href="rescuer.html"><strong>Read a bill.</strong></a> As the rescuer, press "Use an example bill (Bobo)". The phone reads every line and price itself (PP-OCR and a small trained model, no server); the first read loads about 15 MB.</li>
+    <li><a href="appeal.html?a=demo-milo#ledger-sec"><strong>Check the money log.</strong></a> On Milo, press "Check the log", then "Try changing one amount" to see the check fail.</li>
+    <li><a href="confirm.html?a=demo-bobo&amp;t=demo-confirm-demo-bobo"><strong>Be the clinic.</strong></a> Answer whether Bobo's bill is yours. "Not our bill" pauses the appeal for review.</li>
+    <li><a href="review.html"><strong>Review reports.</strong></a> Report anything, then sign in with the demo reviewer key <code>demo-reviewer-2027</code>.</li>
+    <li><a href="check.html"><strong>Run every check.</strong></a> One button tries 20 parts of the product and shows what passed. It asks once whether you are a person.</li>
+  </ol>
+  <h2>How it is built and tested</h2>
+  <ul>
+    <li>Code, licence and the bill-reader notebook: <a href="https://github.com/owaisahmad870/line-by-line">github.com/owaisahmad870/line-by-line</a>.</li>
+    <li>The bill reader finds item prices on held-out receipt photos at F1 0.935, against 0.790 for hand-written rules. These are shop receipts, not vet bills, so the rescuer checks every line.</li>
+    <li>The demo rescuer key, if a page asks for one: <code>demo-rescuer-2027</code>. It opens only the demo.</li>
+  </ul>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import { server, get as fetchJson, post } from './remote.js';
 import { thread } from './messages.js';
 import { mediaEl } from './media.js';
 import { reportButton } from './report.js';
+import { firstBroken } from './ledger.js';
 import './demo.js';
 
 const $ = (id) => document.getElementById(id);
@@ -151,9 +152,42 @@ function renderTrust() {
 
 /** "On this page" chips for the sections that are showing. */
 function renderJump() {
-  const J = t.jump, links = [['clinic', J.bill], ['trust', J.trust], ['evidence', J.evidence], ['health', J.health], ['news-sec', J.news], ['messages', J.messages]]
+  const J = t.jump, links = [['clinic', J.bill], ['trust', J.trust], ['evidence', J.evidence], ['ledger-sec', J.ledger], ['health', J.health], ['news-sec', J.news], ['messages', J.messages]]
     .filter(([id]) => { const el = $(id); return el && !el.closest('[hidden]'); });
   $('jump').replaceChildren(...links.map(([id, label]) => Object.assign(document.createElement('a'), { href: `#${id}`, textContent: label })));
+}
+
+/** The money log (ledger.js): shown for appeals that live on the server; checked here, on this phone. */
+async function renderLedger() {
+  if (!shared) return;
+  const L = t.ledger, r = await fetchJson(`ledger?a=${encodeURIComponent(a.id)}`), entries = r.entries ?? [];
+  $('ledger-sec').hidden = !entries.length; renderJump();
+  if (!entries.length) return;
+  $('ledger-h').textContent = L.title; $('ledger-note').textContent = L.note;
+  const what = (e) => {
+    const d = JSON.parse(e.data);
+    if (e.kind === 'gift') return `${d.name}: ${rm(d.sen)}`;
+    if (e.kind === 'bill') return `${d.lines.length} lines, ${rm(d.total)}`;
+    if (e.kind === 'clinic') return L.clinic[d.answer] ?? d.answer;
+    return d.readTotal ? `${d.kind}, ${rm(d.readTotal)}` : d.kind;
+  };
+  $('ledger-list').replaceChildren(...entries.map((e) => {
+    const li = document.createElement('li'), seal = Object.assign(document.createElement('code'), { textContent: e.hash.slice(0, 12) });
+    li.append(Object.assign(document.createElement('span'), { className: 'ledger-when', textContent: dateOf(e.at) }), ' ',
+      Object.assign(document.createElement('strong'), { textContent: L.kinds[e.kind] ?? e.kind }), ' ', what(e), ' ', seal);
+    return li;
+  }));
+  const show = (bad, text) => { $('ledger-result').textContent = text; $('ledger-result').className = `ledger-result ${bad ? 'bad' : 'good'}`;
+    [...$('ledger-list').children].forEach((li, i) => li.classList.toggle('broken', bad && i >= bad.from)); };
+  $('ledger-check').textContent = L.check; $('ledger-try').textContent = L.tryIt;
+  $('ledger-check').onclick = async () => { $('ledger-result').textContent = L.checking; const i = await firstBroken(entries); show(i >= 0 && { from: i }, i < 0 ? L.ok(entries.length) : L.broken(i + 1)); };
+  const g = entries.findIndex((e) => e.kind === 'gift');
+  $('ledger-try').hidden = g < 0;
+  $('ledger-try').onclick = async () => {
+    const copy = entries.map((e) => ({ ...e })), d = JSON.parse(copy[g].data), from = rm(d.sen);
+    d.sen += 100; copy[g].data = JSON.stringify(d);
+    const i = await firstBroken(copy); show({ from: i }, L.tried(g + 1, from, rm(d.sen)));
+  };
 }
 
 /** The pet's health card, like the clinic's own pet card: newest first. */
@@ -258,6 +292,7 @@ function render(struckLines) {
   if (shared && !$('report-slot').childElementCount) $('report-slot').append(reportButton(a.id, 'appeal', a.id, t.report.appeal));
   renderTrust();
   renderEvidence(v);
+  renderLedger();
   renderHealth();
   renderJump();
   const gave = gifts.some((g) => g.by === 'you');
@@ -286,6 +321,7 @@ function sheetMatch() {
     const q = quote(a, state().gifts, lines);
     $('pay').textContent = q ? t.pay(rm(q.you)) : t.payNone;
     $('sheet-match').textContent = !q ? '' : q.sponsor ? t.checkoutMatch(rm(q.you), rm(q.sponsor), lines.length) : t.checkoutSingle(rm(q.you), lines.length);
+    showFee(q?.you);
     return;
   }
   if (lines[0]) { sheetLine = lines[0]; fillOne(); }
@@ -293,7 +329,11 @@ function sheetMatch() {
   $('pay').textContent = sen ? t.pay(rm(sen)) : t.payNone;
   const m = sen && sen <= line.left ? matchFor(sen, line.left, v.pool) : 0;
   $('sheet-match').textContent = !sen || sen > line.left ? '' : m ? t.doubled(rm(sen), rm(sen + m)) : t.single(rm(sen));
+  showFee(sen && sen <= line.left ? sen : 0);
 }
+/** What a real payment would cost on top (one FPX fee per payment, ringgit appeals only: the one rate we have a source for). */
+const FPX_FEE = 125;
+function showFee(sen) { $('sheet-fee').textContent = sen && currencyLabel() === 'RM' ? t.fee(rm(sen), rm(FPX_FEE), rm(sen + FPX_FEE)) : ''; }
 function openSheet(id) {
   if (a.status === 'review') return; // gifts paused while a person reviews reports
   if (performance.now() - paidAt < 700) return; // second half of a double tap on Pay

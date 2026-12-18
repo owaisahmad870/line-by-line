@@ -14,11 +14,11 @@ database_id = "fa00bbf0-1bd3-48b5-ab70-7e4712944eee"
 migrations_dir = "migrations"
 
 # The demo space (/demo/): its own database, so made-up animals never mix with real appeals.
-# database_id is filled in when the remote database is made (wrangler d1 create vet-bill-sandbox).
+
 [[d1_databases]]
 binding = "DB_DEMO"
 database_name = "vet-bill-sandbox"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "96829652-dcc7-4a08-a40c-9984d16bbe0d"
 migrations_dir = "migrations"
 
 # Every night at 03:00 Malaysia time the demo space goes back to its starting state.

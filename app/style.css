@@ -509,3 +509,18 @@ fieldset.who legend + * { clear: both; }
   body.print-health > *:not(main), body.print-health main > *:not(#health), body.print-health #hc-print { display: none !important; }
   body.print-health #health { display: block !important; }
 }
+/* money log: one line per entry, its seal in mono; a broken run turns grey and struck */
+.ledger-list { margin-block: var(--space-sm); counter-reset: led; }
+.ledger-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-xs); padding-block: var(--space-xs); border-top: 1px dashed var(--color-rule); font-size: var(--text-sm); counter-increment: led; }
+.ledger-list li::before { content: counter(led); min-width: 2ch; color: var(--color-muted); font-family: var(--font-outlier); }
+.ledger-list .ledger-when { color: var(--color-muted); }
+.ledger-list code { margin-left: auto; color: var(--color-accent-deep); font: var(--text-xs) var(--font-outlier); }
+.ledger-list li.broken { color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-warn); }
+.ledger-list li.broken code { color: var(--color-warn); }
+.ledger-result { min-height: 1lh; margin-top: var(--space-xs); font-weight: 500; }
+.ledger-result.good { color: var(--color-accent-deep); } .ledger-result.bad { color: var(--color-warn); }
+.sheet-fee { margin-top: var(--space-2xs); color: var(--color-muted); }
+/* judges' tour: numbered steps, each a link and one line */
+.judge-steps { margin-block: var(--space-lg); padding-left: var(--space-lg); list-style: decimal; }
+.judge-steps li { margin-block: var(--space-sm); max-width: 65ch; }
+.judge-steps li::marker { font: 700 var(--text-lg) var(--font-display); color: var(--color-accent-deep); }

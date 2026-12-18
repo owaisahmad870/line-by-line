@@ -126,6 +126,14 @@
     <ol id="ev-list" class="timeline"></ol>
   </section>
 
+  <section id="ledger-sec" class="news ledger" aria-labelledby="ledger-h" hidden>
+    <h2 id="ledger-h"></h2>
+    <p id="ledger-note" class="small"></p>
+    <ol id="ledger-list" class="ledger-list"></ol>
+    <p class="row-btns"><button id="ledger-check" class="small-btn" type="button"></button> <button id="ledger-try" class="quiet" type="button"></button></p>
+    <p id="ledger-result" class="ledger-result" role="status"></p>
+  </section>
+
   <section id="health" class="news health" aria-labelledby="hc-title" hidden>
     <h2 id="hc-title"></h2>
     <p id="hc-note" class="small"></p>
@@ -183,6 +191,7 @@
       <div class="field"><span aria-hidden="true" id="cur-sym">RM</span><input id="amount" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="sheet-match error safe"></div>
     </div>
     <p id="sheet-match" class="sheet-match"></p>
+    <p id="sheet-fee" class="small sheet-fee"></p>
     <p id="error" class="error" role="alert"></p>
     <details id="pet">
       <summary data-t="pet"></summary>

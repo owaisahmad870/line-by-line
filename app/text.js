@@ -14,7 +14,20 @@ export const text = {
   navAppeals: 'Appeals',
   navRescuers: 'Rescuers',
   aboutTitle: 'About this site',
-  jump: { bill: 'Bill', trust: 'Who and where', evidence: 'Evidence', health: 'Health card', news: 'News', messages: 'Messages' },
+  jump: { bill: 'Bill', trust: 'Who and where', evidence: 'Evidence', ledger: 'Money log', health: 'Health card', news: 'News', messages: 'Messages' },
+  ledger: {
+    title: 'Money log',
+    note: 'The bill, every gift, the evidence and the clinic\'s answer, each entry sealed to the one before it. Your phone checks the seals itself.',
+    kinds: { bill: 'Bill posted', gift: 'Gift', evidence: 'Evidence added', clinic: 'Clinic answered' },
+    clinic: { yes: 'yes, this is our bill', no: 'no, not our bill' },
+    check: 'Check the log',
+    tryIt: 'Try changing one amount',
+    checking: 'Checking…',
+    ok: (n) => `All ${n} entries check out. Nothing was changed or removed.`,
+    broken: (i) => `Entry ${i} does not match its seal. This log was changed after it was written.`,
+    tried: (i, from, to) => `On this phone only, entry ${i} now says ${to} instead of ${from}. The check fails from entry ${i} on. The real log is unchanged.`,
+    empty: 'Nothing in the log yet.',
+  },
   allAppeals: 'All appeals',
   heroTitle: 'Pay a rescued animal\'s vet bill, one line at a time',
   heroLead: 'Rescuers photograph the clinic bill. You pay one line, like a bandage or an X-ray, and watch it crossed out. When the bill is paid, the appeal closes and you follow the recovery.',
@@ -98,6 +111,8 @@ export const text = {
   pay: (rm) => `Pay ${rm} (pretend)`,
   payNone: 'Pay (pretend)',
   noMoney: 'No real money moves. Never type card or bank details here.',
+  // FPX online banking through Billplz, Basic plan: RM1.25 per payment (main.billplz.com/pricing, read 18 Dec 2026)
+  fee: (you, fee, total) => `If this were real: online banking (FPX through Billplz) costs ${fee} a payment, so you would pay ${total}; the clinic gets the full ${you}.`,
   close: 'Not now',
   errors: {
     amount: 'Type an amount like 5 or 12.50.',
@@ -205,6 +220,7 @@ export const text = {
     leave: 'Go to the real site',
     try: 'Try the full demo',
     tryWhy: 'Made-up animals with clips, photos, health cards and messages, where you can try every part safely.',
+    judges: 'For judges: the five-minute tour',
     guideTitle: 'Try every part',
     guide: [
       ['Watch an animal\'s story', 'Open Milo: clips play like GIFs in the news, donors\' messages and on the health card.', 'appeal.html?a=demo-milo'],

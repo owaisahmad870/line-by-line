@@ -3,6 +3,7 @@ import { give, replayList, view, gap, checkout } from '../bill.js';
 import { appeal as example, exampleIds } from '../appeals.js';
 import { seedDemo, SEED_FILES, DEMO_MARK } from './seed.js';
 import { DEMO_REVIEWER_KEY } from '../demodata.js';
+import { GENESIS, hashOf } from '../ledger.js';
 import { cleanAppeal, cleanNews, cleanComment, VIDEO_TYPES, VIDEO_MAX, IMAGE_TYPES, IMAGE_MAX, LIMITS, EVIDENCE, REPORT_REASONS, REPORTS_TO_REVIEW, cleanHealth, CURRENCIES } from '../appealcheck.js';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -24,6 +25,17 @@ async function findAppeal(db, id) {
 }
 const giftRows = async (db, id) => (await db.prepare('SELECT id, line, sen FROM gifts WHERE appeal = ? ORDER BY seq').bind(id).all()).results;
 const survivors = (a, rows) => replayList(a, a.start, rows.map((r) => ({ ...r, by: 'friend' }))).gifts.filter((g) => g.by === 'friend').map(({ id, line, sen }) => ({ id, line, sen }));
+/** Add one entry to an appeal's money log (ledger.js). Two writers at once: the loser takes the next number. */
+async function logMoney(db, appeal, kind, data, at) {
+  for (let tries = 0; tries < 4; tries++) {
+    const last = await db.prepare('SELECT seq, hash FROM ledger WHERE appeal = ? ORDER BY seq DESC LIMIT 1').bind(appeal).first();
+    const e = { appeal, seq: (last?.seq ?? 0) + 1, at, kind, data: JSON.stringify(data), prev: last?.hash ?? GENESIS(appeal) };
+    e.hash = await hashOf(e.prev, e);
+    try { await db.prepare('INSERT INTO ledger (appeal, seq, at, kind, data, prev, hash) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(e.appeal, e.seq, e.at, e.kind, e.data, e.prev, e.hash).run(); return; }
+    catch (err) { if (!/UNIQUE|constraint/i.test(String(err))) throw err; }
+  }
+}
+const lineName = (a, id) => a.lines.find((l) => l.id === id)?.name ?? '';
 const owns = async (row, key) => typeof key === 'string' && row?.key_hash && (await sha(key)) === row.key_hash;
 
 /** Who is writing: the rescuer (appeal key), or a donor whose gift on this appeal still stands (gift id + its secret). */
@@ -125,6 +137,11 @@ async function limited(db, ip) {
 export async function api(request, env) {
   const db = env.DB, url = new URL(request.url), path = url.pathname.replace(/^(\/demo)?\/api\//, '');
   if (request.method === 'GET' && path === 'health') return json({ ok: true });
+  if (request.method === 'GET' && path === 'ledger') {
+    const id = url.searchParams.get('a') ?? '';
+    if (!/^[a-z0-9-]{1,40}$/.test(id)) return json({ error: 'not-found' }, 404);
+    return json({ entries: (await env.DB.prepare('SELECT appeal, seq, at, kind, data, prev, hash FROM ledger WHERE appeal = ? ORDER BY seq').bind(id).all()).results });
+  }
   if (request.method === 'GET' && path.startsWith('appeal/')) {
     const f = await findAppeal(db, path.slice(7));
     if (!f) return json({ error: 'not-found' }, 404);
@@ -278,6 +295,8 @@ export async function api(request, env) {
     if (!exampleIds.includes(b?.from)) return json({ error: 'not-found' }, 404);
     const id = `x${b.from}-${rand(8)}`;
     await db.prepare('INSERT INTO appeals (id, type, base, created) VALUES (?, ?, ?, ?)').bind(id, 'copy', b.from, now).run();
+    const ex = example(b.from);
+    await logMoney(db, id, 'bill', { lines: ex.lines.map((l) => [l.name, l.sen]), total: ex.lines.reduce((t, l) => t + l.sen, 0), currency: 'MYR' }, now);
     return json({ id, video: Boolean(env.MEDIA) });
   }
   if (path === 'gift') {
@@ -303,6 +322,7 @@ export async function api(request, env) {
       const v = view(a, replayList(a, a.start, kept.map((g) => ({ ...g, by: 'friend' }))).gifts);
       return json({ error: v.lines.find((l) => l.id === gift.line)?.left ? 'too-much' : 'line-done', gifts: kept });
     }
+    await logMoney(db, a.id, 'gift', { line: gift.line, name: lineName(a, gift.line), sen: gift.sen }, now);
     return json({ ok: true, gifts: kept });
   }
   if (path === 'checkout') {
@@ -325,6 +345,7 @@ export async function api(request, env) {
       await db.batch(items.map((x) => db.prepare('DELETE FROM gifts WHERE appeal = ? AND id = ?').bind(a.id, x.id)));
       return json({ error: 'line-done', line: lost.line, gifts: survivors(a, await giftRows(db, a.id)) });
     }
+    for (const x of items) await logMoney(db, a.id, 'gift', { line: x.line, name: lineName(a, x.line), sen: x.sen }, now);
     return json({ ok: true, gifts: kept });
   }
   if (path === 'appeal') {
@@ -343,6 +364,7 @@ export async function api(request, env) {
       db.prepare('INSERT INTO bills (appeal, prices, total, created) VALUES (?, ?, ?, ?)').bind(id, JSON.stringify(a.lines.map((l) => l.sen)), a.total, now)];
     if (isVec(b.fingerprint?.hash, 64) && isVec(b.fingerprint?.emb, 384)) stmts.push(db.prepare('INSERT INTO photos (appeal, hash, emb, created) VALUES (?, ?, ?, ?)').bind(id, JSON.stringify(b.fingerprint.hash), JSON.stringify(b.fingerprint.emb.map((x) => Math.round(x * 1e4) / 1e4)), now));
     await db.batch(stmts);
+    await logMoney(db, id, 'bill', { lines: a.lines.map((l) => [l.name, l.sen]), total: a.total, currency }, now);
     return json({ id, key });
   }
   if (path === 'news' || path === 'news-remove') {
@@ -388,6 +410,7 @@ export async function api(request, env) {
     if (!['yes', 'no'].includes(b.answer)) return json({ error: 'bad' }, 400);
     const name = typeof b.name === 'string' && b.name.trim() ? b.name.trim().slice(0, 60) : null;
     await db.prepare('UPDATE confirmations SET state = ?, name = ?, at = ? WHERE appeal = ?').bind(b.answer, name, now, f.a.id).run();
+    await logMoney(db, f.a.id, 'clinic', { answer: b.answer, name }, now);
     // "Not our bill" pauses gifts straight away and puts the appeal in front of a reviewer
     if (b.answer === 'no') {
       await db.prepare("UPDATE appeals SET status = 'review' WHERE id = ? AND status = 'ok'").bind(f.a.id).run();
@@ -405,7 +428,7 @@ export async function api(request, env) {
     if (env.MEDIA && keys.length) await env.MEDIA.delete(keys);
     const others = await db.prepare('SELECT id FROM appeals WHERE animal = ? AND id != ?').bind(f.a.animal, f.a.id).first();
     if (others) await db.prepare('UPDATE health SET appeal = ? WHERE appeal = ?').bind(others.id, f.a.id).run(); // the card stays with the animal
-    await db.batch(['gifts', 'news', 'comments', 'evidence', 'health', 'media', 'reports', 'confirmations', 'bills', 'photos'].map((t) => db.prepare(`DELETE FROM ${t} WHERE appeal = ?`).bind(f.a.id))
+    await db.batch(['gifts', 'news', 'comments', 'evidence', 'health', 'media', 'reports', 'confirmations', 'bills', 'photos', 'ledger'].map((t) => db.prepare(`DELETE FROM ${t} WHERE appeal = ?`).bind(f.a.id))
       .concat(db.prepare('DELETE FROM appeals WHERE id = ?').bind(f.a.id)));
     return json({ ok: true });
   }
@@ -420,6 +443,7 @@ export async function api(request, env) {
     const readTotal = Number.isSafeInteger(b.readTotal) && b.readTotal > 0 ? b.readTotal : null;
     const id = `e${rand(8)}`;
     await db.prepare('INSERT INTO evidence (appeal, id, kind, media, read_total, at) VALUES (?, ?, ?, ?, ?, ?)').bind(f.a.id, id, b.kind, media[0].key, readTotal, now).run();
+    await logMoney(db, f.a.id, 'evidence', { kind: b.kind, readTotal }, now);
     return json({ ok: true, id });
   }
   if (path === 'comment' || path === 'comment-remove') {

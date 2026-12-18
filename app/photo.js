@@ -1,7 +1,7 @@
-// Reads a bill photo in the browser. Loaded only when a rescuer picks a photo.
+// Reads a bill photo in the browser (PP-OCR, about 15 MB, loaded only when a rescuer picks a photo).
 import { readBill, rules } from './billread.js';
 
-let worker = null, model;
+let reader = null, model;
 const here = (p) => new URL(p, location.href).href;
 
 /** A photo file or URL as a canvas, longest side at most max pixels. */
@@ -20,21 +20,17 @@ async function loadModel() {
   return model;
 }
 
-/** Words with boxes from the photo, then prices by the trained model (or the simple rules if it is missing). */
+/** Words with boxes from the photo (PP-OCR, ppocr.js), then prices by the trained model (or the simple rules if it is missing). */
 export async function readPhoto(canvas, progress) {
-  if (!worker) {
-    const T = (await import('./vendor/tesseract/tesseract.esm.min.js')).default;
-    worker = await T.createWorker('eng', 1, {
-      workerPath: here('vendor/tesseract/worker.min.js'), corePath: here('vendor/tesseract/core/'), langPath: here('vendor/tesseract/lang'),
-      gzip: true, workerBlobURL: false, logger: (m) => m.status === 'recognizing text' && progress?.(Math.round(m.progress * 100)),
-    });
-    // Sparse text (11) finds every text piece wherever it sits, like the research text reader. Chosen on our 3 example bills only.
-    await worker.setParameters({ tessedit_pageseg_mode: '11' });
+  if (!reader) {
+    const ort = await import('./vendor/ort/ort.wasm.min.mjs');
+    ort.env.wasm.wasmPaths = here('vendor/ort/'); ort.env.wasm.numThreads = 1;
+    const { createReader } = await import('./ppocr.js');
+    reader = await createReader(ort, async (f, kind) => (kind === 'json' ? (await fetch(here(`vendor/ppocr/${f}`))).json() : here(`vendor/ppocr/${f}`)));
   }
-  const t0 = performance.now();
-  const { data } = await worker.recognize(canvas);
-  const words = (data.words ?? []).filter((w) => w.text.trim()).map((w) => ({
-    t: w.text.trim(), x0: w.bbox.x0, x1: w.bbox.x1, y: (w.bbox.y0 + w.bbox.y1) / 2, h: Math.max(1, w.bbox.y1 - w.bbox.y0), conf: w.confidence }));
+  const t0 = performance.now(), { width, height } = canvas;
+  const words = await reader.read({ width, height, data: canvas.getContext('2d').getImageData(0, 0, width, height).data }, progress);
+  const data = { confidence: words.length ? words.reduce((s, w) => s + w.conf, 0) / words.length : 0 };
   const m = await loadModel();
   let out;
   if (m) out = { ...readBill(m, words), byModel: true };

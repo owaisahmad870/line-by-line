@@ -1,0 +1,50 @@
+{
+ "validation": {
+  "n": 100,
+  "every number F1": 0.506,
+  "rules F1": 0.863,
+  "model F1": [
+   0.952,
+   [
+    0.924,
+    0.975
+   ]
+  ],
+  "model minus rules": [
+   0.089,
+   [
+    0.052,
+    0.133
+   ]
+  ],
+  "all prices right": 0.859,
+  "total right": 0.929,
+  "adds up": 86,
+  "adds up and every price right": "82/86",
+  "gold item prices Tesseract read at all": 0.958
+ },
+ "test": {
+  "n": 100,
+  "every number F1": 0.524,
+  "rules F1": 0.79,
+  "model F1": [
+   0.935,
+   [
+    0.903,
+    0.962
+   ]
+  ],
+  "model minus rules": [
+   0.145,
+   [
+    0.095,
+    0.198
+   ]
+  ],
+  "all prices right": 0.776,
+  "total right": 0.895,
+  "adds up": 76,
+  "adds up and every price right": "71/76",
+  "gold item prices Tesseract read at all": 0.948
+ }
+}

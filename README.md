@@ -16,7 +16,7 @@ A rescuer photographs the clinic bill. The phone reads each line and price; the 
 
 ## The model, in one paragraph
 
-A LightGBM tagger (200 trees, about 1.5 MB as JSON) labels each number on a bill as an item price, the total, tax, service, a discount or "other". It runs in the browser, so reading a bill costs nothing to serve. On 100 held-out CORD v2 receipt photos it finds item prices at F1 0.903 [0.845, 0.945], against 0.752 for hand-written rules. These are shop receipts, not vet bills, and the notebook's photos are read with RapidOCR while the demo uses Tesseract.js; that is why the rescuer checks every line. Details and all pass marks: the notebook.
+A LightGBM tagger (200 trees, about 1.5 MB as JSON) labels each number on a bill as an item price, the total, tax, service, a discount or "other". It runs in the browser, so reading a bill costs nothing to serve. On 100 held-out CORD v2 receipt photos it finds item prices at F1 0.903 [0.845, 0.945], against 0.752 for hand-written rules. The demo reads photos with the same PP-OCRv4 models in the browser (`app/ppocr.js`); run that exact code on the same photos and it scores F1 0.935 [0.903, 0.962] (the earlier Tesseract.js reader scored 0.438, see `notebook/tesseract/PREREG.md`). These are shop receipts, not vet bills; that is why the rescuer checks every line. Details and all pass marks: the notebook.
 
 ## Run the tests
 

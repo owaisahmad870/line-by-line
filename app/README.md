@@ -46,7 +46,7 @@ Tests (Node 20+): `cd app && npm test`
 | `appeals.js`, `text.js` | Example appeals; every word on both pages (copy `text.js` to add Malay). |
 | `app.js`, `card.js` | Donor page; "Paid for by Luna, for Milo" card drawn in the browser. |
 | `rescuer.js`, `maker.js` | Post news; bill photo to appeal; seen-before demo. |
-| `photo.js`, `billread.js` | Text reading (tesseract.js) and the trained price tagger (port of `research/billread.py`). |
+| `photo.js`, `ppocr.js`, `billread.js` | Text reading (PP-OCRv4 in ONNX, run with ONNX Runtime Web) and the trained price tagger (port of the notebook's reader). |
 | `reuse.js` | Seen-before check. |
 | `sw.js` | Offline use after the first visit (never keeps server data). |
 | `remote.js` | Talks to the server; falls back to phone-only mode. |
@@ -116,7 +116,7 @@ Deployed 2026-12-17 to https://vet-bill.furgood.workers.dev. To update: `cd app 
 
 ## Credits and licences
 - CORD v2 receipts, Clova AI: CC BY 4.0 (training data for the price tagger).
-- tesseract.js and tesseract.js-core: Apache-2.0. English model (@tesseract.js-data/eng, 4.0.0_best_int): MIT package.
+- PP-OCRv4 detection and recognition models (from RapidOCR 1.4.4, PaddleOCR): Apache-2.0.
 - onnxruntime-web: MIT.
 - DINOv2-small (facebook/dinov2-small): Apache-2.0. ONNX copy from Xenova/dinov2-small (the copy states no separate licence).
 - LightGBM (training only): MIT.

@@ -91,7 +91,7 @@ print('reader self-check passed')
 
 # %% [markdown]
 # ## Words from CORD
-# *Typed* words are CORD's own transcription (perfect reading). *Photo* words come from RapidOCR (PP-OCR in ONNX) on the receipt photo; each photo word takes the label of the typed word under it, or "other". **Note:** the live demo reads photos with Tesseract.js in the browser, not RapidOCR, so these photo numbers test the tagger on one OCR engine's output, not the demo's exact photo path.
+# *Typed* words are CORD's own transcription (perfect reading). *Photo* words come from RapidOCR (PP-OCR in ONNX) on the receipt photo; each photo word takes the label of the typed word under it, or "other". The live demo runs the same PP-OCRv4 models in the browser (`app/ppocr.js`, a port of RapidOCR's steps); its numbers are in the section on the demo's own photo path below.
 
 # %%
 SPLITS = ('train', 'validation', 'test')
@@ -302,6 +302,16 @@ json.dump({'results': RESULTS.astype(str).to_dict('records'), 'overfit': OVERFIT
 CHECKS
 
 # %% [markdown]
+# ## The demo's own photo path
+# The browser code itself (`app/ppocr.js`: the same PP-OCRv4 models, photos scaled to 1,600 px as the app does, a simpler box step, then the served model) was run in Node on the same 200 photos; scripts and the pre-registration are in `notebook/tesseract/`. Test was looked at once.
+#
+# | Reader in the app | Validation F1 | Test F1 [95% CI] | Test, model minus rules |
+# |---|---|---|---|
+# | Tesseract.js (the first version) | 0.555 | 0.438 [0.355, 0.527] | -0.002 [-0.044, +0.039] |
+# | PP-OCRv4 in the browser (now) | 0.952 | 0.935 [0.903, 0.962] | +0.145 [+0.095, +0.198] |
+#
+# Tesseract read only about half the item prices off the photo, so the tagger had nothing to tag; the app was switched to PP-OCR before submission.
+#
 # ## Reading the checks
 # - The **shuffled-labels** mark was set before the run at "within 5 points of the every-number floor" and it is missed: shuffled models score 0.58 to 0.60 against a floor of 0.51. They still fall 30 points below the real model, so the model's skill comes from what it learned, but the mark is reported as failed, not moved. A likely reason: shuffling within each receipt keeps how common each tag is, and "item" is the most common tag, so a shuffled model does a little better than calling everything an item.
 # - Look-alike grouping costs under one point, so the model is not memorising shops.
@@ -310,5 +320,5 @@ CHECKS
 # ## Limits
 # - **Not vet bills.** Every number here is on Indonesian shop receipts. Vet bills have different words (consultation, vaccine, X-ray) and layouts. The demo therefore never trusts the reader: the rescuer checks every line before an appeal goes up, and the clinic can confirm the bill through a link.
 # - **The test split is not fresh.** CORD's 100 test receipts were scored in at least five earlier private runs while the reader was built. Settings were chosen on validation, but the test numbers are still slightly optimistic.
-# - **Different OCR in the demo.** The demo reads photos with Tesseract.js, this notebook with RapidOCR. The tagger and its model file are identical (see Parity), but how well Tesseract reads a phone photo of a bill is not measured here.
+# - **Phones are slower.** The browser reader takes about 6 s per receipt on one desktop thread; phone timing is not measured.
 # - **What the model does not do:** it does not judge whether a bill is genuine or an appeal deserves money. Trust in the product comes from the rescuer's check, the clinic's confirmation, the receipt at the end and human review of reports.

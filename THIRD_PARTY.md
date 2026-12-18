@@ -4,8 +4,7 @@ The MIT licence in `LICENSE` covers this project's own code. These parts keep th
 
 | Part | Where | Licence |
 |---|---|---|
-| Tesseract.js and tesseract.js-core (photo text reading) | `app/vendor/tesseract/` | Apache-2.0 (`LICENSE-tesseract.js.md`) |
-| Tesseract English model | `app/vendor/tesseract/lang/` | Apache-2.0 |
+| PP-OCRv4 text detection and recognition, ONNX (photo text reading; from RapidOCR 1.4.4, models by PaddleOCR) | `app/vendor/ppocr/` | Apache-2.0 |
 | ONNX Runtime Web | `app/vendor/ort/` | MIT |
 | DINOv2-small, ONNX export (seen-before photo check) | `app/vendor/dino/` | Apache-2.0 |
 | SlimSAM-77, ONNX (animal cut-out) | `app/vendor/sam/` | Apache-2.0 |

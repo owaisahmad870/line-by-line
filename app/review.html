@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reports to review</title>
+<meta name="description" content="Reports to review, for the people running Line by Line.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="rescuer">
+<main class="tool">
+  <h1 id="title"></h1>
+  <p class="lead" id="intro"></p>
+  <form id="key-form" class="panel" novalidate>
+    <label for="key" id="key-label"></label>
+    <input id="key" class="text" type="password" autocomplete="current-password">
+    <button class="pay" type="submit" id="load"></button>
+  </form>
+  <p id="msg" role="status" class="strong"></p>
+  <button id="sign-out" class="quiet" type="button" hidden></button>
+
+  <section id="reports-sec" class="panel" aria-labelledby="reports-h" hidden>
+    <h2 id="reports-h"></h2>
+    <ol id="list" class="review-list"></ol>
+  </section>
+
+  <section id="log-sec" class="panel" aria-labelledby="log-h" hidden>
+    <h2 id="log-h"></h2>
+    <ol id="log" class="posts log"></ol>
+  </section>
+
+  <section id="team-sec" class="panel" aria-labelledby="team-h" hidden>
+    <h2 id="team-h"></h2>
+    <p class="small" id="team-intro"></p>
+    <form id="team-form" novalidate>
+      <label for="team-name" id="team-name-label"></label>
+      <input id="team-name" class="text" maxlength="40" autocomplete="off">
+      <button class="small-btn" type="submit" id="team-add"></button>
+    </form>
+    <p id="team-key" class="strong" hidden></p>
+    <ul id="team" class="posts"></ul>
+  </section>
+</main>
+<script type="module" src="review.js"></script>
+</body>
+</html>

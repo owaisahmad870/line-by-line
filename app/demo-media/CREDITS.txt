@@ -1,0 +1,8 @@
+# Demo media credits
+Clips are slow pans and zooms made from these photos with ffmpeg (not real video of the animals). The demo animals are made up.
+- milo: "Halloween at home" by Ani Carrington (Flickr 4062478054), CC BY 2.0
+- comel: KevinMena, WordPress Photo Directory 7156ae426b, CC0
+- tabby: snehgohil, WordPress Photo Directory 94569983f3, CC0
+- pair: Emmanuel Salazar Arias, WordPress Photo Directory 5066aff487, CC0
+- nap: rawpixel 6039704, CC0
+- kitten: rawpixel 3337715, CC0

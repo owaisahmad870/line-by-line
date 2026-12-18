@@ -1,0 +1,6 @@
+Schibsted Grotesk, Instrument Sans and DM Mono are licensed under the SIL Open Font License, Version 1.1.
+Full text: https://openfontlicense.org/open-font-license-official-text/
+Schibsted Grotesk: Copyright 2022 The Schibsted Grotesk Project Authors.
+Instrument Sans: Copyright 2022 The Instrument Sans Project Authors.
+DM Mono: Copyright 2020 The DM Mono Project Authors.
+Files are the latin subsets served by Google Fonts, stored here so visitors never contact Google.

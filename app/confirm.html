@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Is this your clinic’s bill?</title>
+<meta name="description" content="A clinic checks that a vet bill posted on Line by Line is theirs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="rescuer">
+<p class="demo" data-t="demo"></p>
+<main class="tool">
+  <h1 id="title"></h1>
+  <p class="lead" id="intro"></p>
+  <section class="panel" id="bill" hidden>
+    <h2 id="clinic"></h2>
+    <ul id="lines" class="confirm-lines"></ul>
+    <p id="total" class="strong"></p>
+    <img id="bill-photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="thumb" alt="" hidden>
+    <label for="name" id="name-label"></label>
+    <input id="name" class="text" maxlength="60" autocomplete="organization-title">
+    <button id="yes" class="pay" type="button"></button>
+    <button id="no" class="small-btn danger" type="button"></button>
+  </section>
+  <p id="msg" role="status" class="strong"></p>
+</main>
+<script type="module" src="confirm.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "id": "owaisahmat/line-by-line-vet-bill-reader",
+ "title": "Line by Line vet bill reader",
+ "code_file": "bill_reader.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

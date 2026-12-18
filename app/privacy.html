@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy</title>
+<meta name="description" content="What Line by Line keeps, what stays on your phone, and your choices.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="rescuer">
+<p class="demo">Demo: made-up animals, pretend payments.</p>
+<header class="top">
+  <a class="brand" href="./" aria-label="Line by Line, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="b-sheet" x="5" y="3" width="22" height="26" rx="2.5" stroke-width="2.5"/><path class="b-ink" d="M10 9h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-soft" d="M10 14h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-pen" d="M8.5 14.6c4.5-1.6 10.5.9 15-.9" stroke-width="2.6" stroke-linecap="round" fill="none"/><g class="b-paw"><ellipse cx="16" cy="23.6" rx="3.3" ry="2.7"/><circle cx="11.9" cy="20.6" r="1.45"/><circle cx="14.6" cy="18.8" r="1.45"/><circle cx="17.4" cy="18.8" r="1.45"/><circle cx="20.1" cy="20.6" r="1.45"/></g></svg><span>Line by Line</span></a>
+  <nav aria-label="Main"><a href="./#appeals">Appeals</a><a href="rescuer.html">Rescuers</a></nav>
+</header>
+<main class="tool doc">
+<h1>Privacy</h1>
+<p class="small">Draft for a competition demo, written by the team that built it. It is not legal advice and has not been checked by a lawyer. Last updated 17 December 2026.</p>
+
+<h2>What we keep, and why</h2>
+<ul>
+<li><strong>Appeals:</strong> the animal’s name, kind and story, the bill lines and prices, the rescuer’s chosen display name and town, the clinic’s name, town and public phone number, and an optional animal photo. Needed to show the appeal.</li>
+<li><strong>Gifts:</strong> which line and how much, with a random gift id. No names, emails or card details (payments are pretend).</li>
+<li><strong>News, messages, photos and videos</strong> that rescuers and donors choose to post. Videos are cut to 12 seconds and have no sound.</li>
+<li><strong>Evidence:</strong> the bill and receipt photos, with personal details covered on the rescuer’s phone before upload, and the total the reader saw.</li>
+<li><strong>Health card</strong> entries the rescuer adds.</li>
+<li><strong>Safety:</strong> reports (with a one-way code made from the internet address, so one person counts once), and a per-minute request count. A bot check by Cloudflare Turnstile runs before posting.</li>
+</ul>
+<h2>What stays on your phone</h2>
+<ul>
+<li>Your pet’s name and photo for a “Paid for by” card. Never uploaded.</li>
+<li>The secret that lets you post messages after giving, and the key that lets a rescuer manage an appeal.</li>
+<li>Gifts and news when the server cannot be reached.</li>
+</ul>
+<h2>Who processes it</h2>
+<p>Cloudflare hosts the site, the database (in Western Europe) and the file storage, and runs the bot check. Text reading, photo cut-outs and the seen-before check run on your phone.</p>
+<h2>Your choices</h2>
+<ul>
+<li>A rescuer can delete their appeal and everything attached to it from the rescuer page (“Your appeals”).</li>
+<li>Donors can remove their own messages. Anyone can report content that shows someone’s personal details.</li>
+<li>No advertising or tracking cookies. The site stores a few items in your browser to work (your gifts, language, keys).</li>
+</ul>
+<h2>Still to do before real use</h2>
+<p>A named contact for privacy requests, a retention period for photos and videos, consent for photos that show people, and a check against each country’s privacy law (for example Malaysia’s PDPA and the EU’s GDPR).</p>
+
+</main>
+</body>
+</html>

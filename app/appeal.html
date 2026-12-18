@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vet bill</title>
+<meta name="description" content="Help pay a rescued animal's vet bill, one line at a time. Payments are pretend for now.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2.5' fill='%23fff' stroke='%2312201c' stroke-width='2.5'/%3E%3Cpath d='M10 9h12' stroke='%2312201c' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M10 14h12' stroke='%23cfd8cc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M8.5 14.6c4.5-1.6 10.5.9 15-.9' stroke='%23007a50' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cg fill='%2312201c'%3E%3Cellipse cx='16' cy='23.6' rx='3.3' ry='2.7'/%3E%3Ccircle cx='11.9' cy='20.6' r='1.45'/%3E%3Ccircle cx='14.6' cy='18.8' r='1.45'/%3E%3Ccircle cx='17.4' cy='18.8' r='1.45'/%3E%3Ccircle cx='20.1' cy='20.6' r='1.45'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="appeal-page">
+<p class="demo" data-t="demo"></p>
+<header class="top">
+  <a class="brand" href="./" aria-label="Line by Line, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="b-sheet" x="5" y="3" width="22" height="26" rx="2.5" stroke-width="2.5"/><path class="b-ink" d="M10 9h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-soft" d="M10 14h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-pen" d="M8.5 14.6c4.5-1.6 10.5.9 15-.9" stroke-width="2.6" stroke-linecap="round" fill="none"/><g class="b-paw"><ellipse cx="16" cy="23.6" rx="3.3" ry="2.7"/><circle cx="11.9" cy="20.6" r="1.45"/><circle cx="14.6" cy="18.8" r="1.45"/><circle cx="17.4" cy="18.8" r="1.45"/><circle cx="20.1" cy="20.6" r="1.45"/></g></svg><span data-t="brand"></span></a>
+  <nav aria-label="Main"><a href="./#appeals" data-t="navAppeals"></a><a href="rescuer.html" data-t="navRescuers"></a><button class="lang-switch" type="button"></button></nav>
+</header>
+<noscript><p class="note">This page needs JavaScript to show the bill.</p></noscript>
+<main>
+  <header class="intro">
+    <p class="crumb"><a href="./#appeals" data-t="allAppeals"></a></p>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <h1 id="headline"></h1>
+    <p id="story"></p>
+    <nav id="jump" class="jump" aria-label="On this page"></nav>
+  </header>
+
+  <div class="scene">
+    <img id="photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="photo" alt="" hidden>
+    <img id="cutout" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="cutout" alt="" hidden>
+    <svg id="stickers" class="stickers" viewBox="0 0 150 56" aria-hidden="true" hidden>
+      <g class="care" data-care="bandage"><rect x="4" y="16" width="40" height="26" rx="5" fill="#fff" stroke="#8fb3c9" stroke-width="3"/><path d="M14 18v22M24 18v22M34 18v22" stroke="#b9cfdc" stroke-width="2"/><path d="M19 29h10M24 24v10" stroke="#1f6b57" stroke-width="3.5"/></g>
+      <g class="care" data-care="medicine"><rect x="58" y="16" width="26" height="34" rx="3" fill="#8a4b2a"/><rect x="61" y="6" width="20" height="10" rx="2" fill="#fff" stroke="#7f93a3" stroke-width="2.5"/><rect x="58" y="26" width="26" height="14" fill="#fff"/><path d="M66 33h10M71 28v10" stroke="#1f6b57" stroke-width="3"/></g>
+      <g class="care" data-care="collar"><path d="M98 18q22 22 46 0" fill="none" stroke="#1f6b57" stroke-width="7" stroke-linecap="round"/><circle cx="121" cy="38" r="9" fill="#ffd45e" stroke="#8a6410" stroke-width="2"/></g>
+    </svg>
+    <svg id="cat" class="cat" viewBox="0 0 340 200" role="img" aria-labelledby="cat-label">
+      <title id="cat-label"></title>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="fs" d="M272 138C322 142 336 100 312 78" stroke-width="19"/>
+        <path class="ls" d="M317 95Q313 84 311 77" stroke-width="19"/>
+        <path class="fu" d="M66 151C54 100 108 78 170 76C240 74 296 100 290 151Z"/>
+        <path class="ss" d="M168 78q-4 14 2 25M194 78q-3 15 3 27M220 82q-2 14 5 25" stroke-width="7"/>
+        <path class="fs" d="M92 142v22M122 142v20" stroke-width="22"/>
+        <path class="ls" d="M92 165v1M122 163v1" stroke-width="22"/>
+        <path class="toe" d="M88 170v4M96 170v4M118 168v4M126 168v4" stroke-width="2"/>
+        <ellipse class="f2" cx="246" cy="122" rx="42" ry="33"/>
+        <path class="ss" d="M279 102q10 12 8 30" stroke-width="6"/>
+        <path class="f2s" d="M240 138L228 182" stroke-width="27"/>
+        <path class="ls" d="M227 186l-4 3" stroke-width="25"/>
+        <path class="toe" d="M216 194l-2 4M224 197l-1 4" stroke-width="2"/>
+        <g class="cut"><path d="M230 156l12 5" stroke="#b4454f" stroke-width="3"/><path d="M234 153l-2 7M239 155l-2 7" stroke="#27418f" stroke-width="1.6"/></g>
+        <g class="care" data-care="bandage">
+          <path d="M239 143L231 171" stroke="#8fb3c9" stroke-width="32" stroke-linecap="butt"/>
+          <path d="M239 144L231 170" stroke="#ffffff" stroke-width="29" stroke-linecap="butt"/>
+          <path d="M224 148l28 4M222 157l28 4" stroke="#b9cfdc" stroke-width="2"/>
+          <path d="M228 162l10 3M234 158l-2 10" stroke="#1f6b57" stroke-width="3.5"/>
+        </g>
+        <path class="fu fs" d="M62 66L58 22Q60 17 65 20L94 42ZM150 66L154 22Q152 17 147 20L118 42Z" stroke-width="4"/>
+        <path d="M69 46L67 31L81 42ZM143 46L145 31L131 42Z" fill="#f7b7b2"/>
+        <ellipse class="fu" cx="106" cy="82" rx="55" ry="45"/>
+        <path class="ss" d="M106 39v15M93 41l2 11M119 41l-2 11" stroke-width="6"/>
+        <path class="ss" d="M53 82h11M55 94l10-2M159 82h-11M157 94l-10-2" stroke-width="5"/>
+        <ellipse class="lf" cx="97" cy="101" rx="16" ry="13"/><ellipse class="lf" cx="115" cy="101" rx="16" ry="13"/>
+        <g class="awake"><ellipse cx="83" cy="80" rx="7.5" ry="9.5" fill="#22304f"/><ellipse cx="129" cy="80" rx="7.5" ry="9.5" fill="#22304f"/><circle cx="86" cy="76" r="2.6" fill="#fff"/><circle cx="132" cy="76" r="2.6" fill="#fff"/></g>
+        <g class="happy" stroke="#22304f" stroke-width="4"><path d="M74 83q9-11 18 0M120 83q9-11 18 0"/></g>
+        <path d="M101 92h10l-5 6z" fill="#d9606a" stroke="#d9606a" stroke-width="2"/>
+        <path d="M106 99v3M106 102q-5 6-11 2M106 102q5 6 11 2" stroke="#22304f" stroke-width="2.4"/>
+        <path class="ls" d="M80 99l-22-3M80 104l-21 3M132 99l22-3M132 104l21 3" stroke-width="1.8"/>
+        <g class="care" data-care="collar">
+          <path d="M74 121Q106 140 139 120" stroke="#1f6b57" stroke-width="8"/>
+          <circle cx="107" cy="139" r="8.5" fill="#ffd45e" stroke="#8a6410" stroke-width="2"/>
+        </g>
+        <g class="care" data-care="medicine">
+          <path d="M14 112h28v36H14z" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="5"/>
+          <path d="M18 99h20v8H18z" fill="#fff" stroke="#7f93a3" stroke-width="2.5"/>
+          <path d="M14 122h28v16H14z" fill="#fff"/><path d="M23 130h10M28 125v10" stroke="#1f6b57" stroke-width="3"/>
+        </g>
+      </g>
+    </svg>
+
+    <section class="bill" aria-labelledby="clinic">
+      <div class="paper">
+        <div class="bill-head">
+          <div><h2 id="clinic"></h2><p id="patient"></p></div>
+          <p class="sample" data-t="sample"></p>
+        </div>
+        <ul id="lines"></ul>
+        <dl>
+          <div><dt data-t="total"></dt><dd id="total"></dd></div>
+          <div class="left"><dt data-t="left"></dt><dd id="left"></dd></div>
+        </dl>
+        <p class="stamp" data-t="stamp" aria-hidden="true"></p>
+      </div>
+    </section>
+  </div>
+
+  <section id="trust" class="trust" aria-labelledby="trust-h" hidden>
+    <h2 id="trust-h"></h2>
+    <dl id="trust-list"></dl>
+    <p id="trust-confirm" class="small confirm" hidden></p>
+    <p id="trust-call" class="small"></p>
+    <p id="trust-money" class="small strong"></p>
+  </section>
+
+  <section id="match" class="match" hidden>
+    <p><strong id="sponsor"></strong> <span id="sponsor-label"></span> <span id="sponsor-how"></span></p>
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+    <p id="pool"></p>
+  </section>
+
+  <section class="act">
+    <p id="paused" class="paused" role="status" hidden></p>
+    <p id="asked" class="asked" hidden></p>
+    <div id="result" class="result" role="status" tabindex="-1"></div>
+    <div id="after" class="after" hidden>
+      <figure id="card-box" class="card" hidden><img id="card" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><figcaption><a id="card-save" class="small-btn" download="pet-card.png" data-t="saveCard"></a> <button id="card-share" class="small-btn" type="button" data-t="shareCard" hidden></button></figcaption></figure>
+      <a id="wa" class="wa" target="_blank" rel="noopener noreferrer" data-t="shareWhatsApp"></a>
+      <button id="copy" class="quiet" type="button" data-t="copyLink"></button>
+    </div>
+    <button id="main" class="pay" type="button"></button>
+    <p id="or"></p>
+  </section>
+
+  <section id="evidence" class="news evidence" aria-labelledby="ev-h" hidden>
+    <h2 id="ev-h"></h2>
+    <ol id="ev-list" class="timeline"></ol>
+  </section>
+
+  <section id="health" class="news health" aria-labelledby="hc-title" hidden>
+    <h2 id="hc-title"></h2>
+    <p id="hc-note" class="small"></p>
+    <ol id="hc-entries" class="timeline"></ol>
+    <button id="hc-print" class="quiet" type="button"></button>
+    <p id="hc-others" class="small" hidden></p>
+  </section>
+
+  <section id="news-sec" class="news" aria-labelledby="news-title">
+    <h2 id="news-title"></h2>
+    <ol id="news"></ol>
+  </section>
+
+  <section id="messages" class="news messages" aria-labelledby="msg-title" hidden>
+    <h2 id="msg-title"></h2>
+    <div id="msg-thread"></div>
+  </section>
+
+  <aside id="invite" class="invite" hidden>
+    <h2 id="invite-title"></h2>
+    <p id="invite-story"></p>
+    <a id="invite-go" class="small-btn"></a>
+  </aside>
+
+  <footer class="page-foot">
+    <p id="note" class="note" hidden></p>
+    <div class="about-box">
+      <h2 data-t="aboutTitle"></h2>
+      <p data-t="about"></p>
+      <p id="mode"></p>
+      <p id="credit" class="small"></p>
+    </div>
+    <ul class="foot-links">
+      <li id="report-slot"></li>
+      <li><a href="rescuer.html" data-t="rescuerLink"></a></li>
+      <li><a href="privacy.html" data-t="privacyLink"></a></li>
+      <li><a href="terms.html" data-t="termsLink"></a></li>
+      <li><button id="reset" class="quiet" type="button" data-t="reset"></button></li>
+    </ul>
+    <p class="foot-mark" data-t="brand" aria-hidden="true"></p>
+  </footer>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-name">
+  <form id="form" novalidate>
+    <h2 id="sheet-name"></h2>
+    <p id="sheet-info"></p>
+    <fieldset id="pick" class="pick" hidden>
+      <legend data-t="pickTitle"></legend>
+      <div id="pick-list"></div>
+      <button id="pick-all" class="small-btn" type="button" data-t="pickAll"></button>
+    </fieldset>
+    <div id="amount-box">
+      <label for="amount" id="amount-label"></label>
+      <div class="field"><span aria-hidden="true" id="cur-sym">RM</span><input id="amount" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="sheet-match error safe"></div>
+    </div>
+    <p id="sheet-match" class="sheet-match"></p>
+    <p id="error" class="error" role="alert"></p>
+    <details id="pet">
+      <summary data-t="pet"></summary>
+      <label for="pet-name" data-t="petName"></label>
+      <input id="pet-name" class="text" maxlength="30" autocomplete="off">
+      <label for="pet-photo" data-t="petPhoto"></label>
+      <input id="pet-photo" type="file" accept="image/*">
+      <p class="small" data-t="petNote"></p>
+    </details>
+    <button id="pay" class="pay" type="submit"></button>
+    <p id="safe" class="safe" data-t="noMoney"></p>
+    <button id="close" class="quiet" type="button" data-t="close"></button>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

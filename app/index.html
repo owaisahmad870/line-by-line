@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line by Line: pay a rescued animal’s vet bill, one line at a time</title>
+<meta name="description" content="Rescuers photograph the vet bill. You pay one line. Follow the recovery. A demo with pretend payments.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2.5' fill='%23fff' stroke='%2312201c' stroke-width='2.5'/%3E%3Cpath d='M10 9h12' stroke='%2312201c' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M10 14h12' stroke='%23cfd8cc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M8.5 14.6c4.5-1.6 10.5.9 15-.9' stroke='%23007a50' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cg fill='%2312201c'%3E%3Cellipse cx='16' cy='23.6' rx='3.3' ry='2.7'/%3E%3Ccircle cx='11.9' cy='20.6' r='1.45'/%3E%3Ccircle cx='14.6' cy='18.8' r='1.45'/%3E%3Ccircle cx='17.4' cy='18.8' r='1.45'/%3E%3Ccircle cx='20.1' cy='20.6' r='1.45'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<p class="demo" data-t="demo"></p>
+<header class="top">
+  <a class="brand" href="./" aria-label="Line by Line, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="b-sheet" x="5" y="3" width="22" height="26" rx="2.5" stroke-width="2.5"/><path class="b-ink" d="M10 9h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-soft" d="M10 14h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-pen" d="M8.5 14.6c4.5-1.6 10.5.9 15-.9" stroke-width="2.6" stroke-linecap="round" fill="none"/><g class="b-paw"><ellipse cx="16" cy="23.6" rx="3.3" ry="2.7"/><circle cx="11.9" cy="20.6" r="1.45"/><circle cx="14.6" cy="18.8" r="1.45"/><circle cx="17.4" cy="18.8" r="1.45"/><circle cx="20.1" cy="20.6" r="1.45"/></g></svg><span data-t="brand"></span></a>
+  <nav aria-label="Main"><a href="./#appeals" data-t="navAppeals"></a><a href="rescuer.html" data-t="navRescuers"></a><button class="lang-switch" type="button"></button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 data-t="heroTitle"></h1>
+      <p class="lead" data-t="heroLead"></p>
+      <div class="hero-cta"><a class="pay" href="#appeals" data-t="heroGive"></a><a class="small-btn" href="rescuer.html" data-t="heroRescuer"></a></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <img class="hero-photo" src="examples/photos/milo.webp" alt="">
+      <svg id="hero-cat" class="cat hero-cat fur-orange" hidden viewBox="0 0 340 200" role="img" aria-hidden="true">
+      
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="fs" d="M272 138C322 142 336 100 312 78" stroke-width="19"/>
+        <path class="ls" d="M317 95Q313 84 311 77" stroke-width="19"/>
+        <path class="fu" d="M66 151C54 100 108 78 170 76C240 74 296 100 290 151Z"/>
+        <path class="ss" d="M168 78q-4 14 2 25M194 78q-3 15 3 27M220 82q-2 14 5 25" stroke-width="7"/>
+        <path class="fs" d="M92 142v22M122 142v20" stroke-width="22"/>
+        <path class="ls" d="M92 165v1M122 163v1" stroke-width="22"/>
+        <path class="toe" d="M88 170v4M96 170v4M118 168v4M126 168v4" stroke-width="2"/>
+        <ellipse class="f2" cx="246" cy="122" rx="42" ry="33"/>
+        <path class="ss" d="M279 102q10 12 8 30" stroke-width="6"/>
+        <path class="f2s" d="M240 138L228 182" stroke-width="27"/>
+        <path class="ls" d="M227 186l-4 3" stroke-width="25"/>
+        <path class="toe" d="M216 194l-2 4M224 197l-1 4" stroke-width="2"/>
+        <g class="cut"><path d="M230 156l12 5" stroke="#b4454f" stroke-width="3"/><path d="M234 153l-2 7M239 155l-2 7" stroke="#27418f" stroke-width="1.6"/></g>
+        <g class="care" data-care="bandage">
+          <path d="M239 143L231 171" stroke="#8fb3c9" stroke-width="32" stroke-linecap="butt"/>
+          <path d="M239 144L231 170" stroke="#ffffff" stroke-width="29" stroke-linecap="butt"/>
+          <path d="M224 148l28 4M222 157l28 4" stroke="#b9cfdc" stroke-width="2"/>
+          <path d="M228 162l10 3M234 158l-2 10" stroke="#1f6b57" stroke-width="3.5"/>
+        </g>
+        <path class="fu fs" d="M62 66L58 22Q60 17 65 20L94 42ZM150 66L154 22Q152 17 147 20L118 42Z" stroke-width="4"/>
+        <path d="M69 46L67 31L81 42ZM143 46L145 31L131 42Z" fill="#f7b7b2"/>
+        <ellipse class="fu" cx="106" cy="82" rx="55" ry="45"/>
+        <path class="ss" d="M106 39v15M93 41l2 11M119 41l-2 11" stroke-width="6"/>
+        <path class="ss" d="M53 82h11M55 94l10-2M159 82h-11M157 94l-10-2" stroke-width="5"/>
+        <ellipse class="lf" cx="97" cy="101" rx="16" ry="13"/><ellipse class="lf" cx="115" cy="101" rx="16" ry="13"/>
+        <g class="awake"><ellipse cx="83" cy="80" rx="7.5" ry="9.5" fill="#22304f"/><ellipse cx="129" cy="80" rx="7.5" ry="9.5" fill="#22304f"/><circle cx="86" cy="76" r="2.6" fill="#fff"/><circle cx="132" cy="76" r="2.6" fill="#fff"/></g>
+        <g class="happy" stroke="#22304f" stroke-width="4"><path d="M74 83q9-11 18 0M120 83q9-11 18 0"/></g>
+        <path d="M101 92h10l-5 6z" fill="#d9606a" stroke="#d9606a" stroke-width="2"/>
+        <path d="M106 99v3M106 102q-5 6-11 2M106 102q5 6 11 2" stroke="#22304f" stroke-width="2.4"/>
+        <path class="ls" d="M80 99l-22-3M80 104l-21 3M132 99l22-3M132 104l21 3" stroke-width="1.8"/>
+        <g class="care" data-care="collar">
+          <path d="M74 121Q106 140 139 120" stroke="#1f6b57" stroke-width="8"/>
+          <circle cx="107" cy="139" r="8.5" fill="#ffd45e" stroke="#8a6410" stroke-width="2"/>
+        </g>
+        <g class="care" data-care="medicine">
+          <path d="M14 112h28v36H14z" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="5"/>
+          <path d="M18 99h20v8H18z" fill="#fff" stroke="#7f93a3" stroke-width="2.5"/>
+          <path d="M14 122h28v16H14z" fill="#fff"/><path d="M23 130h10M28 125v10" stroke="#1f6b57" stroke-width="3"/>
+        </g>
+      </g>
+    </svg>
+      <div class="mini-bill">
+        <p class="mb-row done"><span>Check-up</span><span>RM50</span><svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6C18 2 30 8 47 5S82 3 100 6"/></svg></p>
+        <p class="mb-row done"><span>Stitches</span><span>RM180</span><svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6C18 2 30 8 47 5S82 3 100 6"/></svg></p>
+        <p class="mb-row strike-now"><span>Bandage</span><span>RM35</span><svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6C18 2 30 8 47 5S82 3 100 6"/></svg></p>
+        <p class="mb-row"><span>Medicine</span><span>RM45</span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="demo-sec" class="appeals demo-guide" aria-labelledby="demo-h" hidden>
+    <h2 id="demo-h"></h2>
+    <p class="section-lead" id="demo-lead"></p>
+    <ol id="demo-steps"></ol>
+  </section>
+
+  <section id="appeals" class="appeals" aria-labelledby="appeals-h">
+    <h2 id="appeals-h" data-t="appealsTitle"></h2>
+    <p class="section-lead" data-t="appealsLead"></p>
+    <ul id="cards" class="cards"></ul>
+    <p id="cards-note" class="small"></p>
+  </section>
+  <section class="steps" aria-labelledby="how">
+    <h2 id="how" data-t="howTitle"></h2>
+    <ol>
+      <li><strong data-t="how1t"></strong><span data-t="how1"></span><img class="step-pic" src="examples/milo-bill.jpg" alt="" width="1360" height="1280" loading="lazy"></li>
+      <li><strong data-t="how2t"></strong><span data-t="how2"></span><div class="step-bill" aria-hidden="true"><p class="mb-row done"><span>Stitches</span><span>RM180</span><svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6C18 2 30 8 47 5S82 3 100 6"/></svg></p><p class="mb-row strike-now"><span>Bandage</span><span>RM35</span><svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6C18 2 30 8 47 5S82 3 100 6"/></svg></p><p class="mb-row"><span>Medicine</span><span>RM45</span></p></div></li>
+      <li><strong data-t="how3t"></strong><span data-t="how3"></span><img class="step-cut" src="examples/photos/comel.webp" alt="" width="660" height="605" loading="lazy"></li>
+    </ol>
+  </section>
+  <section class="facts" aria-labelledby="facts-h">
+  <div class="about-box">
+    <h2 id="facts-h" data-t="aboutTitle"></h2>
+    <p data-t="about"></p>
+    <p data-t="footHonest"></p>
+  </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="rescuer.html" data-t="navRescuers"></a></li>
+    <li id="demo-link" hidden><a href="/demo/"></a></li>
+    <li><a href="privacy.html" data-t="privacyLink"></a></li>
+    <li><a href="terms.html" data-t="termsLink"></a></li>
+  </ul>
+  <p class="foot-mark" data-t="brand" aria-hidden="true"></p>
+</footer>
+<script type="module" src="home.js"></script>
+</body>
+</html>

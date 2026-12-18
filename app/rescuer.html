@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For rescuers</title>
+<meta name="description" content="Rescuers turn a vet bill photo into an appeal, post news and keep the health card.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2.5' fill='%23fff' stroke='%2312201c' stroke-width='2.5'/%3E%3Cpath d='M10 9h12' stroke='%2312201c' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M10 14h12' stroke='%23cfd8cc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M8.5 14.6c4.5-1.6 10.5.9 15-.9' stroke='%23007a50' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cg fill='%2312201c'%3E%3Cellipse cx='16' cy='23.6' rx='3.3' ry='2.7'/%3E%3Ccircle cx='11.9' cy='20.6' r='1.45'/%3E%3Ccircle cx='14.6' cy='18.8' r='1.45'/%3E%3Ccircle cx='17.4' cy='18.8' r='1.45'/%3E%3Ccircle cx='20.1' cy='20.6' r='1.45'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="rescuer">
+<p class="demo" data-t="demo"></p>
+<header class="top">
+  <a class="brand" href="./" aria-label="Line by Line, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="b-sheet" x="5" y="3" width="22" height="26" rx="2.5" stroke-width="2.5"/><path class="b-ink" d="M10 9h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-soft" d="M10 14h12" stroke-width="2.2" stroke-linecap="round"/><path class="b-pen" d="M8.5 14.6c4.5-1.6 10.5.9 15-.9" stroke-width="2.6" stroke-linecap="round" fill="none"/><g class="b-paw"><ellipse cx="16" cy="23.6" rx="3.3" ry="2.7"/><circle cx="11.9" cy="20.6" r="1.45"/><circle cx="14.6" cy="18.8" r="1.45"/><circle cx="17.4" cy="18.8" r="1.45"/><circle cx="20.1" cy="20.6" r="1.45"/></g></svg><span data-t="brand"></span></a>
+  <nav aria-label="Main"><a href="./#appeals" data-t="navAppeals"></a><a href="rescuer.html" data-t="navRescuers"></a><button class="lang-switch" type="button"></button></nav>
+</header>
+<main class="tool">
+  <h1 data-r="title"></h1>
+  <p class="lead" data-r="intro"></p>
+
+  <nav id="tabs" class="tabs" role="tablist" aria-label="Rescuer tools"></nav>
+  <section class="panel" data-tab="tabNew" aria-labelledby="make-h">
+    <h2 id="make-h" data-r="appealTitle"></h2>
+    <form id="make" novalidate>
+      <label for="a-which" data-r="animalWhich"></label>
+      <select id="a-which" class="text"></select>
+      <label for="a-name" data-r="animalName"></label>
+      <input id="a-name" class="text" maxlength="30" autocomplete="off">
+      <label for="a-kind" data-r="animalKind"></label>
+      <input id="a-kind" class="text" maxlength="40" autocomplete="off">
+      <label for="a-story" data-r="animalStory"></label>
+      <input id="a-story" class="text" maxlength="200" autocomplete="off">
+
+      <fieldset class="who">
+        <legend data-r="whoTitle"></legend>
+        <p class="small" data-r="whoWhy"></p>
+        <label for="r-name" data-r="rName"></label><input id="r-name" class="text" maxlength="40" autocomplete="nickname">
+        <label for="r-town" data-r="rTown"></label><input id="r-town" class="text" maxlength="40" autocomplete="address-level2">
+        <label for="c-name" data-r="cName"></label><input id="c-name" class="text" maxlength="60" autocomplete="off">
+        <label for="c-town" data-r="cTown"></label><input id="c-town" class="text" maxlength="40" autocomplete="off">
+        <label for="c-phone" data-r="cPhone"></label><input id="c-phone" class="text" maxlength="20" inputmode="tel" autocomplete="off">
+      </fieldset>
+
+      <label for="currency" data-r="currency"></label>
+      <select id="currency" class="text"></select>
+
+      <label for="bill-photo" data-r="billPhoto"></label>
+      <input id="bill-photo" type="file" accept="image/*">
+      <p><button id="try-bobo" class="small-btn" type="button" data-r="tryBobo"></button></p>
+      <img id="bill-thumb" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="thumb" alt="" hidden>
+      <p id="read-status" role="status"></p>
+      <div id="seen" class="seen" role="alert" hidden></div>
+
+      <div id="editor" hidden>
+        <div id="redact-area" class="redact" hidden>
+          <h3 data-r="redactTitle"></h3>
+          <p class="small" data-r="redactHelp"></p>
+          <canvas id="redact-canvas" aria-label="Bill photo with personal details covered"></canvas>
+          <p id="redact-count" class="small" role="status"></p>
+        </div>
+        <h3 data-r="linesTitle"></h3>
+        <ol id="bill-lines" class="edit-lines"></ol>
+        <button id="add-line" class="small-btn" type="button" data-r="addLine"></button>
+        <label for="bill-total" data-r="total"></label>
+        <div class="field small-field"><span aria-hidden="true" class="cur-sym">RM</span><input id="bill-total" inputmode="decimal" autocomplete="off"></div>
+        <p id="sum-status" class="sum-status" role="status"></p>
+        <label for="animal-photo" data-r="animalPhoto"></label>
+        <input id="animal-photo" type="file" accept="image/*">
+        <p id="photo-status" class="small" role="status"></p>
+        <div id="cut-area" class="cut-area" hidden>
+          <p class="cut-help" data-r="cutHelp"></p>
+          <div class="cut-photo"><img id="cut-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span id="cut-dot" class="cut-dot" hidden></span></div>
+          <p id="cut-status" class="small" role="status"></p>
+          <div id="cut-options" class="cut-options" role="radiogroup"></div>
+        </div>
+        <div id="seen-photo" class="seen" role="alert" hidden></div>
+        <div id="seen-publish" class="seen" role="alert" hidden></div>
+        <button id="publish" class="pay" type="submit" data-r="publish"></button>
+        <p id="publish-why" class="small"></p>
+        <p id="publish-done" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" data-tab="tabNews" aria-labelledby="news-h">
+    <h2 id="news-h" data-r="newsTitle"></h2>
+    <form id="news-form" novalidate>
+      <label for="who" data-r="newsFor"></label>
+      <select id="who" class="text"></select>
+      <fieldset>
+        <legend data-r="stage"></legend>
+        <div id="stages" class="stages"></div>
+      </fieldset>
+      <p id="sad-note" class="small" data-r="sadNote" hidden></p>
+      <label for="about" data-r="line"></label>
+      <select id="about" class="text"></select>
+      <label for="sentence" data-r="sentence"></label>
+      <textarea id="sentence" class="text" rows="3" maxlength="300"></textarea>
+      <label for="news-photo" data-r="photo"></label>
+      <input id="news-photo" type="file" accept="image/*,video/*" multiple>
+      <p id="news-error" class="error" role="alert"></p>
+      <button class="pay" type="submit" data-r="post"></button>
+      <p id="posted" role="status"></p>
+    </form>
+    <h3 data-r="yourPosts"></h3>
+    <ol id="mine" class="posts"></ol>
+  </section>
+
+  <section class="panel" data-tab="tabHealth" aria-labelledby="health-h">
+    <h2 id="health-h" data-r="healthTitle"></h2>
+    <p data-r="healthIntro"></p>
+    <form id="health-form" novalidate>
+      <label for="hc-who" data-r="newsFor"></label>
+      <select id="hc-who" class="text mine-select"></select>
+      <label for="hc-date" data-r="hDate"></label><input id="hc-date" class="text" type="date">
+      <label for="hc-kind" data-r="hKind"></label><select id="hc-kind" class="text"></select>
+      <label for="hc-what" data-r="hWhat"></label><input id="hc-what" class="text" maxlength="200">
+      <label for="hc-clinic" data-r="hClinic"></label><input id="hc-clinic" class="text" maxlength="60">
+      <label for="hc-weight" data-r="hWeight"></label><input id="hc-weight" class="text" type="number" min="0.05" max="199" step="0.01" inputmode="decimal">
+      <label for="hc-photo" data-r="hPhoto"></label><input id="hc-photo" type="file" accept="image/*">
+      <div id="hc-redact" class="redact" hidden><canvas id="hc-canvas" aria-label="Pet card photo with personal details covered"></canvas></div>
+      <p id="hc-error" class="error" role="alert"></p>
+      <button class="pay" type="submit" data-r="hAdd"></button>
+      <p id="hc-done" role="status"></p>
+    </form>
+    <ol id="hc-list" class="posts"></ol>
+  </section>
+
+  <section class="panel" data-tab="tabClinic" aria-labelledby="confirm-h">
+    <h2 id="confirm-h" data-r="confirmTitle"></h2>
+    <p data-r="confirmIntro"></p>
+    <label for="cf-who" data-r="newsFor"></label>
+    <select id="cf-who" class="text mine-select"></select>
+    <button id="cf-make" class="pay" type="button" data-r="confirmMake"></button>
+    <div id="cf-out" hidden>
+      <p class="small" data-r="confirmMade"></p>
+      <input id="cf-link" class="text" readonly>
+      <p><a id="cf-wa" class="wa" target="_blank" rel="noopener noreferrer" data-r="confirmWa"></a></p>
+    </div>
+  </section>
+
+  <section class="panel" data-tab="tabClinic" aria-labelledby="receipt-h">
+    <h2 id="receipt-h" data-r="receiptTitle"></h2>
+    <p data-r="receiptIntro"></p>
+    <form id="receipt-form" novalidate>
+      <label for="rc-who" data-r="newsFor"></label>
+      <select id="rc-who" class="text"></select>
+      <label for="rc-photo" data-r="receiptPhoto"></label>
+      <input id="rc-photo" type="file" accept="image/*">
+      <p id="rc-status" role="status"></p>
+      <div id="rc-redact" class="redact" hidden>
+        <p class="small" data-r="redactHelp"></p>
+        <canvas id="rc-canvas" aria-label="Receipt photo with personal details covered"></canvas>
+      </div>
+      <p id="rc-error" class="error" role="alert"></p>
+      <button class="pay" type="submit" data-r="receiptAdd"></button>
+      <p id="rc-done" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel" data-tab="tabMine" aria-labelledby="manage-h">
+    <h2 id="manage-h" data-r="manageTitle"></h2>
+    <p class="small" data-r="manageIntro"></p>
+    <ul id="manage-list" class="posts manage-list"></ul>
+  </section>
+
+  <section class="panel" data-tab="tabDemo" aria-labelledby="reuse-h">
+    <h2 id="reuse-h" data-r="reuseTitle"></h2>
+    <p data-r="reuseIntro"></p>
+    <canvas id="edit-canvas" class="thumb" width="10" height="10" aria-label="Edited copy of Milo's example bill photo"></canvas>
+    <label for="e-crop"><span data-r="crop"></span> <output id="o-crop"></output></label>
+    <input id="e-crop" type="range" min="50" max="100" value="100">
+    <label for="e-turn"><span data-r="turn"></span> <output id="o-turn"></output></label>
+    <input id="e-turn" type="range" min="-15" max="15" value="0">
+    <label for="e-light"><span data-r="light"></span> <output id="o-light"></output></label>
+    <input id="e-light" type="range" min="50" max="160" value="100">
+    <label class="check"><input id="e-mirror" type="checkbox"> <span data-r="mirror"></span></label>
+    <label class="check"><input id="e-squash" type="checkbox"> <span data-r="squash"></span></label>
+    <button id="e-go" class="pay" type="button" data-r="tryAgain"></button>
+    <p id="e-status" role="status"></p>
+    <div id="e-seen" class="seen" role="alert" hidden></div>
+  </section>
+</main>
+<script type="module" src="tabs.js"></script>
+<script type="module" src="rescuer.js"></script>
+<script type="module" src="maker.js"></script>
+<script type="module" src="manage.js"></script>
+</body>
+</html>

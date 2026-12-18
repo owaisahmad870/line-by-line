@@ -1,0 +1,165 @@
+{
+ "results": [
+  {
+   "case": "typed text",
+   "split": "validation",
+   "n": "100",
+   "every number F1": "0.499",
+   "rules F1": "0.88",
+   "model F1 [95% CI]": "(0.983, [0.967, 0.995])",
+   "model minus rules": "(0.104, [0.064, 0.147])",
+   "all prices right": "0.949",
+   "total right": "0.98"
+  },
+  {
+   "case": "typed text",
+   "split": "test",
+   "n": "100",
+   "every number F1": "0.52",
+   "rules F1": "0.845",
+   "model F1 [95% CI]": "(0.981, [0.962, 0.995])",
+   "model minus rules": "(0.136, [0.09, 0.185])",
+   "all prices right": "0.939",
+   "total right": "1.0"
+  },
+  {
+   "case": "photos",
+   "split": "validation",
+   "n": "100",
+   "every number F1": "0.504",
+   "rules F1": "0.833",
+   "model F1 [95% CI]": "(0.92, [0.881, 0.955])",
+   "model minus rules": "(0.087, [0.047, 0.13])",
+   "all prices right": "0.798",
+   "total right": "0.918"
+  },
+  {
+   "case": "photos",
+   "split": "test",
+   "n": "100",
+   "every number F1": "0.512",
+   "rules F1": "0.752",
+   "model F1 [95% CI]": "(0.903, [0.845, 0.945])",
+   "model minus rules": "(0.152, [0.096, 0.21])",
+   "all prices right": "0.755",
+   "total right": "0.821"
+  },
+  {
+   "case": "photos, prices with cents (model trained on rupiah only)",
+   "split": "validation",
+   "n": "100",
+   "every number F1": "0.509",
+   "rules F1": "0.843",
+   "model F1 [95% CI]": "(0.93, [0.895, 0.959])",
+   "model minus rules": "(0.087, [0.047, 0.131])",
+   "all prices right": "0.808",
+   "total right": "0.908"
+  },
+  {
+   "case": "photos, prices with cents (model trained on rupiah only)",
+   "split": "test",
+   "n": "100",
+   "every number F1": "0.512",
+   "rules F1": "0.752",
+   "model F1 [95% CI]": "(0.903, [0.845, 0.945])",
+   "model minus rules": "(0.152, [0.098, 0.213])",
+   "all prices right": "0.755",
+   "total right": "0.821"
+  }
+ ],
+ "overfit": {
+  "look-alike groups": 471,
+  "largest group": 58,
+  "photos: train F1": 0.912,
+  "photos: test F1": 0.903,
+  "random 5-fold F1": [
+   0.885,
+   [
+    0.866,
+    0.902
+   ]
+  ],
+  "look-alikes kept together, 5-fold F1": [
+   0.876,
+   [
+    0.857,
+    0.894
+   ]
+  ],
+  "shuffled labels, test F1 (3 seeds)": [
+   0.58,
+   0.602,
+   0.578
+  ],
+  "every number floor, test": 0.512
+ },
+ "sum_check": {
+  "test photos": 100,
+  "adds up": 67,
+  "of those, every price right": 65,
+  "share right": 0.985,
+  "does not add up (rescuer must check every line)": 33
+ },
+ "errors": {
+  "tagging miss": 9,
+  "reading miss": 15,
+  "extra (not an item)": 21
+ },
+ "parity": {
+  "served model from": "https://vet-bill.furgood.workers.dev/vendor/bill/bill_model.json",
+  "trees": 1800,
+  "walker matches LightGBM (25 receipts)": true,
+  "served model, test photos F1": [
+   0.903,
+   [
+    0.847,
+    0.946
+   ]
+  ],
+  "this notebook model, test photos F1": [
+   0.903,
+   [
+    0.845,
+    0.945
+   ]
+  ],
+  "receipts where both models tag every price the same": 1.0
+ },
+ "checks": [
+  {
+   "pass mark": "photos F1 >= 0.85",
+   "observed": "0.903",
+   "passed": "True"
+  },
+  {
+   "pass mark": "photos beat rules, paired CI above 0",
+   "observed": "(0.152, [0.096, 0.21])",
+   "passed": "True"
+  },
+  {
+   "pass mark": "cents bills F1 >= 0.85",
+   "observed": "0.903",
+   "passed": "True"
+  },
+  {
+   "pass mark": "train minus test F1 <= 3 points",
+   "observed": "0.009",
+   "passed": "True"
+  },
+  {
+   "pass mark": "grouping costs <= 3 points",
+   "observed": "0.009",
+   "passed": "True"
+  },
+  {
+   "pass mark": "shuffled labels near the every-number floor",
+   "observed": "[0.58, 0.602, 0.578]",
+   "passed": "False"
+  },
+  {
+   "pass mark": "adds up -> every price right >= 95%",
+   "observed": "0.985",
+   "passed": "True"
+  }
+ ]
+}

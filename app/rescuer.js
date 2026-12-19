@@ -19,7 +19,7 @@ async function loadRemote() {
   if (!online) return;
   for (const m of myAppeals()) {
     const r = await fetchJson(`appeal/${m.id}`);
-    if (r.status === 200) remote.set(m.id, { appeal: r.appeal, news: r.news, key: m.key, video: Boolean(r.video) });
+    if (r.status === 200) remote.set(m.id, { appeal: r.appeal, news: r.news, gifts: Array.isArray(r.gifts) ? r.gifts : [], key: m.key, video: Boolean(r.video) });
   }
 }
 const appeals = () => [...exampleIds.map(load), ...[...remote.values()].map((r) => r.appeal), ...(online ? [] : [load('mine')])].filter(Boolean);
@@ -52,7 +52,23 @@ $('stages').append(...stages.map((s) => {
   return label;
 }));
 
+// Paid lines with no news on them yet: the one thing donors are waiting to see.
+function showTodo() {
+  const items = [...remote.values()].map(({ appeal: a, news, gifts }) => {
+    const waiting = a.lines.filter((l) => gifts.some((g) => g.line === l.id) && !news.some((u) => u.line === l.id));
+    if (!waiting.length) return null;
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'small-btn'; b.textContent = t.todoGo;
+    b.onclick = () => { $('who').value = a.id; touched = false; fillForm(); $('about').value = waiting[0].id; $('sentence').focus(); };
+    li.append(t.todo(a.name, waiting.length === 1 ? waiting[0].name : waiting.map((l) => l.name), waiting.length), ' ', b);
+    return li;
+  }).filter(Boolean);
+  $('todo').replaceChildren(...items);
+  $('todo').hidden = !items.length;
+}
+
 function showMine() {
+  showTodo();
   const a = current(), r = remote.get(a.id);
   const list = r ? r.news : get(`updates-${a.id}`, []);
   $('mine').replaceChildren(...(Array.isArray(list) ? list : []).map((u) => {

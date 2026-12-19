@@ -1,0 +1,61 @@
+{
+ "validation": {
+  "D": {
+   "bills posted with a wrong amount": 4.0,
+   "bills held": 14.0,
+   "wrong item lines posted": 4.0,
+   "item-price F1 of reading shown": 0.952
+  },
+  "E": {
+   "bills posted with a wrong amount": 5.0,
+   "bills held": 13.0,
+   "wrong item lines posted": 6.0,
+   "item-price F1 of reading shown": 0.95
+  },
+  "E minus D, bills held per 100 [95% CI]": [
+   -1.0,
+   [
+    -3.0,
+    0.0
+   ]
+  ],
+  "E minus D, bills posted wrong per 100 [95% CI]": [
+   1.0,
+   [
+    0.0,
+    3.0
+   ]
+  ],
+  "n bills": 100
+ },
+ "test": {
+  "D": {
+   "bills posted with a wrong amount": 5.0,
+   "bills held": 24.0,
+   "wrong item lines posted": 7.0,
+   "item-price F1 of reading shown": 0.935
+  },
+  "E": {
+   "bills posted with a wrong amount": 8.0,
+   "bills held": 21.0,
+   "wrong item lines posted": 11.0,
+   "item-price F1 of reading shown": 0.931
+  },
+  "E minus D, bills held per 100 [95% CI]": [
+   -3.0,
+   [
+    -7.0,
+    0.0
+   ]
+  ],
+  "E minus D, bills posted wrong per 100 [95% CI]": [
+   3.0,
+   [
+    0.0,
+    7.0
+   ]
+  ],
+  "n bills": 100,
+  "pass mark (held CI < 0 AND E wrong <= 10 AND E wrong <= D + 2)": false
+ }
+}

@@ -176,7 +176,7 @@ button.row.asked { outline: 2px solid var(--color-accent); outline-offset: -2px;
 .gave .result { margin-bottom: var(--space-sm); }
 .gave #or { display: none; }
 .gave .act { position: static; }
-.gave .act .pay { background: var(--color-paper-white); color: var(--color-ink); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--color-rule), 0 3px 0 var(--color-rule); }
+.gave .act .pay:not(#done) { background: var(--color-paper-white); color: var(--color-ink); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--color-rule), 0 3px 0 var(--color-rule); }
 .done .result { margin-bottom: 0; }
 .done:not(.gave) .act { display: none; }
 
@@ -524,3 +524,12 @@ fieldset.who legend + * { clear: both; }
 .judge-steps { margin-block: var(--space-lg); padding-left: var(--space-lg); list-style: decimal; }
 .judge-steps li { margin-block: var(--space-sm); max-width: 65ch; }
 .judge-steps li::marker { font: 700 var(--text-lg) var(--font-display); color: var(--color-accent-deep); }
+.result p.done-note { font: 400 var(--text-md)/1.5 var(--font-body); letter-spacing: 0; }
+.yours { list-style: none; padding: 0; display: grid; gap: var(--space-sm); }
+.yours li { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.yours a { font-weight: 700; }
+.yours p { font-size: var(--text-sm); margin-top: var(--space-2xs); }
+.new-tag { margin-left: var(--space-xs); padding: 0 var(--space-xs); border-radius: var(--radius-pill); background: var(--color-accent-soft); font-size: var(--text-xs); }
+.todo { list-style: none; padding: 0; margin: var(--space-sm) 0 var(--space-md); display: grid; gap: var(--space-xs); }
+.todo li { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-paper-2); font-size: var(--text-sm); }
+.todo .small-btn { margin-top: var(--space-xs); }

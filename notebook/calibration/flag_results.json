@@ -1,0 +1,91 @@
+{
+ "n lines (val, test)": [
+  211,
+  226
+ ],
+ "wrong lines (val, test)": [
+  11,
+  11
+ ],
+ "missed gold lines, not flaggable (val, test)": [
+  9,
+  19
+ ],
+ "hand rule sure<0.8 or conf<70: flag rate, catch rate (val)": [
+  0.033,
+  0.273
+ ],
+ "hand rule sure<0.8 or conf<70: flag rate, catch rate (test)": [
+  0.053,
+  0.455
+ ],
+ "test risk-coverage (catch rate at flag rate)": {
+  "S_model": {
+   "0.05": 0.455,
+   "0.10": 0.636,
+   "0.15": 0.727,
+   "0.20": 0.727,
+   "0.25": 0.727,
+   "0.30": 0.727,
+   "0.35": 0.727,
+   "0.40": 0.818,
+   "0.45": 0.818,
+   "0.50": 0.818
+  },
+  "S_ocr": {
+   "0.05": 0.182,
+   "0.10": 0.273,
+   "0.15": 0.364,
+   "0.20": 0.364,
+   "0.25": 0.455,
+   "0.30": 0.545,
+   "0.35": 0.636,
+   "0.40": 0.727,
+   "0.45": 0.727,
+   "0.50": 0.727
+  },
+  "S_min": {
+   "0.05": 0.455,
+   "0.10": 0.636,
+   "0.15": 0.636,
+   "0.20": 0.636,
+   "0.25": 0.636,
+   "0.30": 0.636,
+   "0.35": 0.818,
+   "0.40": 0.818,
+   "0.45": 0.818,
+   "0.50": 0.818
+  }
+ },
+ "thresholds from validation": {
+  "S_model": 0.9973,
+  "S_ocr": 0.9775,
+  "S_min": 0.9722
+ },
+ "validation catch at those thresholds": {
+  "S_model": 0.818,
+  "S_ocr": 0.455,
+  "S_min": 0.818
+ },
+ "best score (chosen on validation)": "S_model",
+ "test S_model at val threshold: flag rate, catch rate": [
+  0.504,
+  0.818
+ ],
+ "test S_ocr at val threshold: flag rate, catch rate": [
+  0.319,
+  0.545
+ ],
+ "test S_min at val threshold: flag rate, catch rate": [
+  0.358,
+  0.818
+ ],
+ "test catch(best) - catch(S_ocr) [95% CI]": [
+  0.273,
+  [
+   0.0,
+   0.556
+  ]
+ ],
+ "pass mark (flag<=30% AND catch>=80% AND CI of diff vs OCR above 0)": false
+}

@@ -1,9 +1,9 @@
 // Home page: the ongoing appeals, examples first, then appeals rescuers published.
-import { text as t, langButton } from './text.js';
+import { text as t, langButton, your } from './text.js';
 import { rm, view, replayList, setCurrency } from './bill.js';
 import { appeal, exampleIds } from './appeals.js';
 import { server, get as fetchJson } from './remote.js';
-import { DEMO } from './store.js';
+import { DEMO, get } from './store.js';
 import './demo.js';
 
 // Old share links pointed at the home page: send them to the appeal page.
@@ -58,6 +58,24 @@ if (await server()) {
   const list = (r.appeals ?? []).sort((x, y) => Number(x.done) - Number(y.done));
   $('cards').append(...list.map((x) => card({ ...x, photo: typeof x.photo === 'string' ? x.photo : x.photo ? `api/photo/${x.id}` : null, cutout: typeof x.cutout === 'string' ? x.cutout : x.cutout ? `api/cutout/${x.id}` : null, tag: DEMO ? t.demoMode.card : t.cardVisitor })));
   $('cards-note').textContent = list.length ? t.cardsNote : '';
+  // News the rescuer posted on lines this phone paid for. Only this phone knows which lines; nothing is sent.
+  const mine = Object.values(get('my-gifts', {}) ?? {}).filter((g) => g && typeof g.a === 'string' && typeof g.line === 'string');
+  const byAppeal = new Map(mine.map((g) => [g.a, new Set()])); mine.forEach((g) => byAppeal.get(g.a).add(g.line));
+  const seen = new Set(get('seen-news', []) ?? []), items = [];
+  for (const [id, lines] of byAppeal) {
+    const r = await fetchJson(`appeal/${encodeURIComponent(id)}`);
+    if (r.status !== 200) continue; // appeal gone (for example after the nightly demo reset)
+    for (const u of r.news ?? []) {
+      const line = r.appeal.lines.find((l) => l.id === u.line);
+      if (!line || !lines.has(u.line)) continue;
+      items.push({ at: u.at ?? 0, li: el('li', { className: seen.has(u.id) ? '' : 'new' },
+        el('a', { href: `appeal.html?a=${encodeURIComponent(id)}#news-sec`, textContent: your(r.appeal.name, line.name) }),
+        seen.has(u.id) ? '' : el('span', { className: 'new-tag', textContent: t.newTag }),
+        el('p', { textContent: `${t.stages[u.stage] ?? ''}: ${u.text}` })) });
+    }
+  }
+  $('yours').replaceChildren(...items.sort((x, y) => y.at - x.at).slice(0, 6).map((x) => x.li));
+  $('yours-sec').hidden = !items.length;
 } else $('cards-note').textContent = t.cardsOffline;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 langButton();

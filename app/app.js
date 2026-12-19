@@ -95,6 +95,8 @@ function lineItem(line, friendNo, struckNow) {
 function renderNews(gifts) {
   const mineLines = new Set(gifts.filter((g) => g.by === 'you').map((g) => g.line));
   const list = shared ? shared.news : news(a);
+  // news on your own lines counts as seen once shown here (the home page marks the rest as new)
+  if (shared) { const seen = get('seen-news', []); set('seen-news', [...new Set([...(Array.isArray(seen) ? seen : []), ...list.filter((u) => mineLines.has(u.line)).map((u) => u.id)])].slice(-300)); }
   $('news-title').textContent = t.news(a.name);
   $('news').replaceChildren(...(list.length ? list : [null]).map((u) => {
     const li = document.createElement('li');
@@ -397,11 +399,18 @@ async function pay() {
   const words = [said, v.done ? t.allDone(a.name) : t.toGo(rm(v.left)), `${t.pretend}. ${t.newsSoon}`];
   $('result').replaceChildren(...words.map((w) => Object.assign(document.createElement('p'), { textContent: w })));
   share(line, gifts, v, sen);
-  $('after').hidden = false;
+  $('after').hidden = false; $('done').hidden = false;
   $('result').focus({ preventScroll: true });
   $('cat').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (pet) card(pet, line);
 }
+
+// A clear finish after paying: the summary folds into one line and the page is done for today.
+$('done').onclick = () => {
+  $('done').hidden = $('after').hidden = true;
+  $('result').replaceChildren(Object.assign(document.createElement('p'), { className: 'done-note', textContent: t.doneNote }));
+  $('result').focus({ preventScroll: true });
+};
 
 /** Shared mode: send one gift (starting a practice appeal first if this is an example). */
 /** A donor's first gift on an example appeal starts their Practice appeal (GLOSSARY); the API calls it a "copy". */
@@ -420,7 +429,7 @@ async function sendGift(sen, pet) {
   const r = await post('gift', { appeal: a.id, id: giftId, line: sheetLine, sen, secret });
   if (Array.isArray(r.gifts)) shared.gifts = r.gifts;
   if (!r.ok) return { error: r.error ?? 'offline' };
-  set(MINE, { ...mineIds(), [giftId]: { pet, secret } });
+  set(MINE, { ...mineIds(), [giftId]: { pet, secret, a: a.id, line: sheetLine } });
   const gifts = state().gifts;
   return { gifts, error: null, match: gifts.find((g) => g.id === `${giftId}:match`)?.sen ?? 0 };
 }
@@ -446,7 +455,7 @@ async function payMany(lines) {
   const said = r.match ? t.finishedManyMatch(rm(q.you), rm(r.match), did) : t.finishedMany(did);
   $('result').replaceChildren(...[said, v.done ? t.allDone(a.name) : t.toGo(rm(v.left)), `${t.pretend}. ${t.newsSoon}`].map((w) => Object.assign(document.createElement('p'), { textContent: w })));
   share(v.lines.find((l) => l.id === lines.at(-1)), gifts, v, q.you, did);
-  $('after').hidden = false;
+  $('after').hidden = false; $('done').hidden = false;
   $('result').focus({ preventScroll: true });
   (a.cutout ? $('cutout') : $('cat')).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (pet) card(pet, v.lines.find((l) => l.id === lines[0]));
@@ -458,7 +467,7 @@ async function sendCheckout(items, pet) {
   const r = await post('checkout', { appeal: a.id, items: items.map(({ id, line, sen }) => ({ id, line, sen })), secret });
   if (Array.isArray(r.gifts)) shared.gifts = r.gifts;
   if (!r.ok) return { error: r.error ?? 'offline', line: r.line };
-  set(MINE, { ...mineIds(), ...Object.fromEntries(items.map((x) => [x.id, { pet, secret }])) });
+  set(MINE, { ...mineIds(), ...Object.fromEntries(items.map((x) => [x.id, { pet, secret, a: a.id, line: x.line }])) });
   const gifts = state().gifts;
   return { gifts, error: null, match: items.reduce((s, x) => s + (gifts.find((g) => g.id === `${x.id}:match`)?.sen ?? 0), 0) };
 }
